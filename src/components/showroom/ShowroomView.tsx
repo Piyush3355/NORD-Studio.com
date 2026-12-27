@@ -103,10 +103,11 @@ export default function ShowroomView({onBack}:ShowroomViewProps){
  const [auto,setAuto]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches)
  const controls=useRef<OrbitControlsImpl>(null)
  const item=ITEMS.find(i=>i.id===id)!
+ const embedded=new URLSearchParams(window.location.search).get('embed')==='1'
  const palette=THEMES[theme]
  const fallback=<div className="nord-lab-fallback"><strong>{item.name}</strong><p>Interactive 3D is not available on this device. The project notes remain available.</p></div>
  return <div id="showroom-root" className="nord-lab">
-   <header className="nord-lab-header"><button id="showroom-back-btn" onClick={onBack}>← Back to Studio</button><div><strong>NORD STUDIO</strong><span>Original form studies · 3D Lab</span></div><div className="nord-lab-theme" id="showroom-backdrop-selector" aria-label="Backdrop presets">{(Object.keys(THEMES) as StudioBgTheme[]).map(key=><button type="button" key={key} id={`backdrop-${key.split('-')[1]}`} title={THEMES[key].name} aria-label={THEMES[key].name} aria-pressed={key===theme} onClick={()=>setTheme(key)} style={{background:THEMES[key].swatch}}/>)}</div></header>
+   <header className="nord-lab-header">{embedded?<span>3D LAB PREVIEW</span>:<button id="showroom-back-btn" onClick={onBack}>← Back to Studio</button>}<div><strong>NORD STUDIO</strong><span>Original form studies · 3D Lab</span></div><div className="nord-lab-theme" id="showroom-backdrop-selector" aria-label="Backdrop presets">{(Object.keys(THEMES) as StudioBgTheme[]).map(key=><button type="button" key={key} id={`backdrop-${key.split('-')[1]}`} title={THEMES[key].name} aria-label={THEMES[key].name} aria-pressed={key===theme} onClick={()=>setTheme(key)} style={{background:THEMES[key].swatch}}/>)}</div></header>
    <main className="nord-lab-body">
      <div className="nord-lab-models" id="showroom-model-tabs" aria-label="Product concepts">{ITEMS.map((i,index)=><button key={i.id} id={`model-tab-${i.id}`} aria-pressed={id===i.id} type="button" onClick={()=>{setId(i.id);setNote(0);setSurface('#9c8c74');controls.current?.reset()}}><small>{String(index+1).padStart(2,'0')}</small>{i.name}</button>)}</div>
      <section className="nord-lab-stage" id="showroom-canvas-container" style={{background:palette.background,color:palette.light?'#252620':'#f2ede3'}} aria-label={`Interactive model: ${item.name}`}>
@@ -117,7 +118,7 @@ export default function ShowroomView({onBack}:ShowroomViewProps){
        <div className="nord-lab-choices"><span>Finish</span><div>{[{name:'Natural',value:'#9c8c74'},{name:'Ivory',value:'#d9d0bb'},{name:'Sage',value:'#819077'},{name:'Charcoal',value:'#454a43'}].map(c=><button type="button" key={c.value} title={c.name} aria-label={c.name} aria-pressed={surface===c.value} onClick={()=>setSurface(c.value)} style={{background:c.value}}/>)}</div></div>
        <div className="nord-lab-notes"><span>Viewing notes</span><div>{item.notes.map(([title],i)=><button type="button" key={title} aria-pressed={note===i} onClick={()=>setNote(i)}>{title}</button>)}</div><p>{item.notes[note][1]}</p></div>
        <small>Original illustrative web models. No commercial product, technical specification or retail price is represented.</small>
-       <a id="showroom-embed-cta" href={`mailto:hello.nordstudios@gmail.com?subject=${encodeURIComponent('Interactive product viewer inquiry')}&body=${encodeURIComponent('Hello Nord Studio, I would like to discuss a 3D product viewer inspired by the '+item.name+'.')}`}>Discuss a product viewer ↗</a>
+       {!embedded&&<a id="showroom-embed-cta" href={`mailto:hello.nordstudios@gmail.com?subject=${encodeURIComponent('Interactive product viewer inquiry')}&body=${encodeURIComponent('Hello Nord Studio, I would like to discuss a 3D product viewer inspired by the '+item.name+'.')}`}>Discuss a product viewer ↗</a>}
      </aside>
    </main>
  </div>

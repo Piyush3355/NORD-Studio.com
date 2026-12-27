@@ -91,3 +91,66 @@
 .nord-art-media small{color:#bdb9af}.nord-art-media .nord-art-line { background:#72736a; }.nord-art-disc{width:90%;aspect-ratio:1;border-radius:50%;border:1px solid #969486;position:relative;background:repeating-radial-gradient(circle,#393a33 0 2px,#292a23 3px 4px);}
 .nord-art-disc span{position:absolute;inset:33%;background:#beb29a;border-radius:50%;border:2px solid #393a33;}
 .nord-art-controls{font: .65rem 'DM Sans',sans-serif;letter-spacing:.05em;color:#e5deca;}
+
+/* Nord Studio editorial light theme */
+.studio-home .nord-case-studies { background:#f0f1e9; color:#23362b; border-top:1px solid #d9dfd1;border-bottom:1px solid #d9dfd1;padding:clamp(66px,9vw,125px) clamp(20px,4.5vw,70px); }
+.studio-home .nord-case-inner{max-width:1240px}
+.studio-home .nord-work-kicker{color:#667568}
+.studio-home .nord-work-kicker>span{background:#668369}
+.studio-home .nord-work-heading h2{font:400 clamp(3rem,5.7vw,5.2rem)/1.02 Georgia,serif;letter-spacing:-.055em;color:#253b2e}
+.studio-home .nord-work-heading h2 em{font-style:italic;color:#6d856c}
+.studio-home .nord-work-heading p{color:#5d6b5d}
+.studio-home .nord-work-cta{background:#28513e;color:#fff;border-radius:5px;border:1px solid #28513e}
+.studio-home .nord-work-cta:hover{background:#1d3e2c;color:#fff}
+.studio-home .nord-project-button{background:#fffef9;border-color:#d8ded3;box-shadow:0 8px 22px #3653370b;border-radius:7px}
+.studio-home .nord-project-button:hover{border-color:#78947a;box-shadow:0 12px 26px #36533717}
+.studio-home .nord-project-frame{border-radius:4px}
+.studio-home .nord-project-meta{color:#667568}
+.studio-home .nord-project-meta span:first-child{color:#56745b}
+.studio-home .nord-project-info h3{color:#253b2e;font:400 clamp(1.6rem,3vw,2.4rem)/1.1 Georgia,serif;letter-spacing:-.035em}
+.studio-home .nord-project-info p{color:#536253}
+.studio-home .nord-project-bottom{border-color:#dce2d7;color:#667568}
+.studio-home .nord-card-arrow{border-color:#d3ddd0;color:#42694b}
+.studio-home .nord-project-button:hover .nord-card-arrow{background:#28513e;color:#fff}
+.studio-home .nord-work-end{color:#667568}
+.studio-home .nord-case-dialog{background:#fffef9;color:#26392e;border-color:#cdd8ca}
+.studio-home .nord-case-dialog::backdrop{background:rgba(27,43,32,.58)}
+.studio-home .nord-case-dialog-top{background:#f9faf4;color:#45634b;border-color:#dce2d7}
+.studio-home .nord-case-dialog-top button{background:#e7ece3;border-color:#d7dfd3;color:#2c4635}
+.studio-home .nord-case-detail h2{font:400 clamp(2rem,5vw,3.4rem)/1.1 Georgia,serif;color:#253b2e}
+.studio-home .nord-case-detail p,.studio-home .nord-case-detail li{color:#536253}
+.studio-home .nord-case-detail h3,.studio-home .nord-case-detail li::before{color:#55745a}
+.studio-home .nord-case-tags span{color:#50634f;border-color:#ccd8ca}
+.studio-home .nord-preview-status{color:#667568}
+.studio-home .nord-work-cta-secondary{background:transparent;color:#28513e;border-color:#9db19e}
+.studio-home .nord-work-cta-secondary:hover{background:#e3eae0;color:#23382a}
+
+/* Scroll-linked collection index and lazy, in-site live preview */
+.nord-collection { position:relative; scroll-margin-top:82px; }
+.nord-collection-guide { position:sticky;top:78px;z-index:8;display:grid;grid-template-columns:minmax(125px,.7fr) minmax(60px,1fr) auto;gap:15px;align-items:center;margin:0 0 18px;padding:12px 14px;background:#f8f9f2f7;border:1px solid #d7ded1;border-radius:5px;box-shadow:0 3px 12px #263b2709;color:#516952;}
+.nord-collection-guide>div:first-child { display:flex;align-items:center;gap:12px;flex-wrap:wrap; }
+.nord-collection-guide>div>span { font:500 .62rem 'JetBrains Mono',monospace;letter-spacing:.06em; }
+.nord-collection-guide strong { font-size:.83rem;font-weight:600;white-space:nowrap; }
+.nord-collection-track { height:3px;background:#d5ddcf;border-radius:3px;overflow:hidden; }
+.nord-collection-track motion-span,.nord-collection-track>span { height:100%;width:100%;background:#4d7656;display:block;transform-origin:left; }
+.nord-collection-hint { font:500 .65rem 'DM Sans',sans-serif;text-align:right;color:#677667; }
+.studio-home .nord-case-dialog.nord-live-dialog{width:min(1240px,calc(100% - 26px));max-height:94dvh;}
+.studio-home .nord-case-dialog-top h2 { font:400 clamp(1.35rem,3vw,2rem)/1.1 Georgia,serif;color:#283c2e;margin:0 0 4px;}
+.studio-home .nord-case-dialog-top span{font:.67rem 'JetBrains Mono',monospace;letter-spacing:.02em;color:#627863;}
+.studio-home .nord-case-dialog-top button{flex:0 0 38px;}
+.nord-embed-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid #dde3d6;background:#fbfcf6;color:#52634f;}
+.nord-embed-toolbar>div:first-child { display:flex;gap:13px;align-items:center;flex-wrap:wrap; }
+.nord-embed-live { display:flex;align-items:center;gap:6px;font-weight:600;font-size:.78rem; }
+.nord-embed-live i { display:block;width:7px;height:7px;background:#54855b;border-radius:50%; }
+.nord-embed-scroll { font-size:.75rem;color:#657463; }
+.nord-embed-tools{display:flex;align-items:center;gap:15px;flex-wrap:wrap;}
+.nord-embed-tools [role=group]{display:flex;gap:2px;background:#edf1e8;border:1px solid #d1dbcc;border-radius:4px;padding:2px;}
+.nord-embed-tools button{font-size:.72rem;padding:5px 10px;border:1px solid transparent;border-radius:3px;background:transparent;color:#536a53;cursor:pointer;}
+.nord-embed-tools button[aria-pressed=true]{background:#fffef8;border-color:#ccd8c8;font-weight:600;color:#24533b;}
+.nord-embed-fallback{color:#4b6b50;font-size:.72rem;text-decoration:underline;text-underline-offset:3px;}
+.nord-embed-stage{min-height:300px;background:#e7ebe2;padding:12px;position:relative;display:flex;justify-content:center;align-items:center;}
+.nord-embed-stage iframe{border:1px solid #cad6c7;background:#fff;width:100%;height:clamp(360px,66dvh,820px);display:block;border-radius:5px;transition:width .25s ease;}
+.nord-embed-stage.nord-embed-mobile iframe{width:min(390px,100%);}
+.nord-embed-loading { position:absolute;padding:10px;background:#fffdf4;border:1px solid #d3ddce;color:#42604a;font-size:.8rem;z-index:1;}
+.nord-detail-heading { margin-bottom:8px;font:500 .68rem 'JetBrains Mono',monospace;letter-spacing:.1em;color:#668067; }
+@media(max-width:760px){.nord-collection-guide{top:65px;padding:10px;grid-template-columns:minmax(95px,.9fr) 1fr;gap:8px}.nord-collection-guide>div:first-child{display:flex;flex-direction:column;gap:2px;align-items:flex-start}.nord-collection-guide>div>span{font-size:.53rem}.nord-collection-guide strong{font-size:.75rem}.nord-collection-hint{display:none}.nord-embed-toolbar{padding:9px 12px;gap:8px}.nord-embed-toolbar>div:first-child{gap:5px;flex-direction:column;align-items:flex-start}.nord-embed-tools{gap:10px}.nord-embed-stage{padding:5px}.nord-embed-stage iframe{height:66dvh;min-height:320px}.studio-home .nord-case-dialog-top{padding:9px 12px}.studio-home .nord-case-dialog-top h2{font-size:1.25rem}.studio-home .nord-case-dialog-top span{font-size:.56rem}}

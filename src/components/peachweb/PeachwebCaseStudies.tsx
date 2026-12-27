@@ -1,6 +1,6 @@
 import { useRef, useState, useEffect } from 'react'
 import type { CSSProperties, PointerEvent } from 'react'
-import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import './case-studies.css'
 
 interface PeachwebCaseStudiesProps {
@@ -84,6 +84,8 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
   const prefersReduced = useReducedMotion()
   const { scrollYProgress } = useScroll({ target: root, offset: ['start end', 'end start'] })
   const revealY = useSpring(useTransform(scrollYProgress, [0, .3, .8, 1], [24, 0, 0, -10]), { stiffness: 140, damping: 30 })
+  const artY=useTransform(scrollYProgress,[0,.5,1],[-13,0,13])
+  const artScale=useTransform(scrollYProgress,[0,.5,1],[1.13,1.02,1.13])
   const rx = useSpring(useMotionValue(0), { stiffness: 170, damping: 24 })
   const ry = useSpring(useMotionValue(0), { stiffness: 170, damping: 24 })
   function trackPointer(event: PointerEvent<HTMLButtonElement>) {
@@ -96,15 +98,15 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
   return (
     <motion.article ref={root} className="nord-project-card" style={{ '--project-accent': project.accent, y: prefersReduced ? 0 : revealY } as CSSProperties}
       initial={prefersReduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .5 }}>
-      <motion.button className="nord-project-button" type="button" aria-label={`View ${project.name} case study`} onClick={onOpen} onPointerMove={trackPointer} onPointerLeave={() => { rx.set(0); ry.set(0) }}
+      <motion.button className="nord-project-button" type="button" aria-label={`Preview ${project.name} website`} onClick={onOpen} onPointerMove={trackPointer} onPointerLeave={() => { rx.set(0); ry.set(0) }}
         style={{ rotateX: prefersReduced ? 0 : rx, rotateY: prefersReduced ? 0 : ry }}>
         <div className="nord-project-shell">
-          <div className="nord-project-frame"><ProjectArtwork project={project} /></div>
+          <div className="nord-project-frame"><motion.div style={{y:prefersReduced?0:artY,scale:prefersReduced?1:artScale}}><ProjectArtwork project={project} /></motion.div></div>
           <div className="nord-project-info">
             <div className="nord-project-meta"><span>{String(index + 1).padStart(2, '0')} / 07</span><span>{project.category}</span></div>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
-            <div className="nord-project-bottom"><span>{project.stack.slice(0, 2).join(' · ')}</span><span className="nord-card-arrow" aria-hidden="true">↗</span></div>
+            <div className="nord-project-bottom"><span>{project.stack.slice(0, 2).join(' · ')}</span><span className="nord-card-arrow" aria-hidden="true">→</span></div>
           </div>
         </div>
       </motion.button>
@@ -114,6 +116,13 @@ function ProjectCard({ project, index, onOpen }: { project: Project; index: numb
 
 export default function PeachwebCaseStudies({ onGetStarted, onNavigateToShowroom }: PeachwebCaseStudiesProps) {
   const [selected, setSelected] = useState<Project | null>(null)
+  const [previewSize,setPreviewSize]=useState<'fit'|'mobile'>('fit')
+  const [iframeLoaded,setIframeLoaded]=useState(false)
+  const collection=useRef<HTMLElement>(null)
+  const {scrollYProgress:collectionProgress}=useScroll({target:collection,offset:['start 80%','end 25%']})
+  const [chapter,setChapter]=useState(0)
+  useMotionValueEvent(collectionProgress,'change',value=>setChapter(Math.min(CASES.length-1,Math.max(0,Math.floor(value*CASES.length)))))
+  const openProject=(project:Project)=>{setPreviewSize('fit');setIframeLoaded(false);setSelected(project)}
   const [demoLinks,setDemoLinks]=useState<Record<string,string>>({})
   useEffect(()=>{
     const abort=new AbortController()
@@ -128,6 +137,15 @@ export default function PeachwebCaseStudies({ onGetStarted, onNavigateToShowroom
   useEffect(() => {
     if (selected && dialog.current && !dialog.current.open) dialog.current.showModal()
   }, [selected])
+  const previewUrl=selected?.demo==='showroom'?'/showroom/?embed=1':selected?demoLinks[selected.id]:undefined
+  function wireEmbedEscape(frame:HTMLIFrameElement){
+    setIframeLoaded(true)
+    try{
+      frame.contentDocument?.addEventListener('keydown',event=>{
+        if(event.key==='Escape'){event.preventDefault();dialog.current?.close()}
+      })
+    }catch{ /* Preview content is same-origin; native close remains available. */ }
+  }
 
   return (
     <section id="work" className="nord-case-studies">
@@ -140,22 +158,33 @@ export default function PeachwebCaseStudies({ onGetStarted, onNavigateToShowroom
           </div>
           <button type="button" className="nord-work-cta" onClick={onGetStarted}>Discuss your project <span aria-hidden="true">↗</span></button>
         </header>
-        <div className="nord-project-grid">
-          {CASES.map((project, index) => <ProjectCard key={project.id} project={project} index={index} onOpen={() => setSelected(project)} />)}
-        </div>
+        <section ref={collection} className="nord-collection">
+          <div className="nord-collection-guide" aria-hidden="true"><div><span>COLLECTION / {String(chapter+1).padStart(2,'0')} — 07</span><strong>{CASES[chapter].name}</strong></div><div className="nord-collection-track"><motion.span style={{scaleX:collectionProgress}}/></div><span className="nord-collection-hint">Scroll to explore · Click to preview in-page</span></div>
+          <div className="nord-project-grid">
+            {CASES.map((project, index) => <ProjectCard key={project.id} project={project} index={index} onOpen={() => openProject(project)} />)}
+          </div>
+        </section>
         <div className="nord-work-end"><span>07 / SELECTED PROJECTS</span><span>DESIGN · INTERACTION · ENGINEERING</span></div>
       </div>
-      <dialog ref={dialog} className="nord-case-dialog" aria-labelledby="nord-case-title" onClose={() => setSelected(null)} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close() }}>
+      <dialog ref={dialog} className={`nord-case-dialog ${previewUrl ? 'nord-live-dialog' : ''}`} aria-labelledby="nord-case-title" onClose={() => {setSelected(null);setIframeLoaded(false)}} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close() }}>
         {selected && <div className="nord-case-content" style={{ '--project-accent': selected.accent } as CSSProperties}>
-          <div className="nord-case-dialog-top"><span>{selected.category}</span><button type="button" aria-label="Close case study" onClick={() => dialog.current?.close()}>×</button></div>
-          <ProjectArtwork project={selected}/>
-          <div className="nord-case-detail"><h2 id="nord-case-title">{selected.name}</h2><p>{selected.detail}</p>
+          <div className="nord-case-dialog-top"><div><h2 id="nord-case-title">{selected.name}</h2><span>{selected.category}</span></div><button type="button" aria-label="Close project preview" onClick={() => dialog.current?.close()}>×</button></div>
+          {previewUrl ? <>
+            <div className="nord-embed-toolbar">
+              <div><span className="nord-embed-live"><i/> {selected.demoLabel || 'Interactive project demo'}</span><span className="nord-embed-scroll">Scroll and interact inside the preview.</span></div>
+              <div className="nord-embed-tools"><div role="group" aria-label="Preview size"><button type="button" aria-pressed={previewSize==='fit'} onClick={()=>setPreviewSize('fit')}>Fit</button><button type="button" aria-pressed={previewSize==='mobile'} onClick={()=>setPreviewSize('mobile')}>Mobile</button></div><a className="nord-embed-fallback" href={selected.demo==='showroom'?'/showroom/':previewUrl} target="_blank" rel="noopener noreferrer">Open separately ↗</a></div>
+            </div>
+            <div className={`nord-embed-stage nord-embed-${previewSize}`}>
+              {!iframeLoaded&&<span role="status" className="nord-embed-loading">Preparing interactive preview…</span>}
+              <iframe key={previewUrl} title={`${selected.name} interactive website preview`} src={previewUrl} loading="eager" sandbox="allow-scripts allow-same-origin" referrerPolicy="no-referrer" onLoad={e=>wireEmbedEscape(e.currentTarget)}/>
+            </div>
+          </> : <ProjectArtwork project={selected}/>}
+          <div className="nord-case-detail"><div className="nord-detail-heading"><span>ABOUT THIS PROJECT</span></div><p>{selected.detail}</p>
             <h3>Experience highlights</h3><ul>{selected.highlights.map(feature => <li key={feature}>{feature}</li>)}</ul>
             <div className="nord-case-tags">{selected.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
             <div className="nord-case-actions">
-              {selected.demo === 'showroom' && onNavigateToShowroom
-                ? <button type="button" className="nord-work-cta" onClick={() => { dialog.current?.close(); onNavigateToShowroom() }}>Explore 3D Lab ↗</button>
-                : demoLinks[selected.id] ? <a className="nord-work-cta" href={demoLinks[selected.id]} target="_blank" rel="noopener noreferrer">{selected.demoLabel ?? 'Open live demo'} ↗</a> : <span className="nord-preview-status">Full web demo in preparation</span>}
+              {!previewUrl && <span className="nord-preview-status">Full web demo in preparation</span>}
+              {selected.demo === 'showroom' && onNavigateToShowroom && !previewUrl && <button className="nord-work-cta" type="button" onClick={()=>{dialog.current?.close();onNavigateToShowroom()}}>Explore 3D Lab ↗</button>}
               <button type="button" className="nord-work-cta nord-work-cta-secondary" onClick={() => { dialog.current?.close(); onGetStarted() }}>Start a similar project ↗</button>
             </div>
           </div>
