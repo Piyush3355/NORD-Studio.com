@@ -16,7 +16,7 @@ Place verified demo builds under `dist/demos/<project-slug>/` and write their ac
 ```json
 {"local-bazar":"/demos/local-bazar/"}
 ```
-Use same-origin subpaths with a trailing slash and ensure each demo is built for its base path. Only add links after validating the bundled build and avoiding private credentials, production data, and unlicensed media. Biller is a synthetic-data demo, not a production invoice service; Melodify is a silent interface demo with fictional data.
+Use same-origin subpaths with a trailing slash and ensure each demo is built for its base path. Only add links after validating the bundled build and avoiding private credentials, production data, and unlicensed media. Biller is a synthetic-data demo, not a production invoice service; Melodify is a silent interface demo with fictional data; the LLM Project link is an offline interface concept based on project documentation because runnable original source was unavailable. IDOSTEM is a static storefront preview, not live commerce.
 
 ## Verification
 Production TypeScript/Vite build passes. Browser checks on desktop and 390px mobile verified the seven exact project cards, case-study dialog open/close, no horizontal overflow, navigation to the 3D Lab, and local 3D canvas rendering. Viewer verification covered product switching, theme selection, and view reset. Existing inherited test suites target the old home route and older model/metric/WhatsApp assertions and should not be treated as current portfolio expectations.

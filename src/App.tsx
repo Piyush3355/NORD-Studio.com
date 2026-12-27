@@ -114,14 +114,14 @@ export function HomeView({ navigateTo }: { navigateTo: (v:'home'|'showroom', sec
 export default function App() {
   const [view, setView] = useState<'home'|'showroom'>(() => {
     if (typeof window !== 'undefined') {
-      return window.location.pathname === '/showroom' || window.location.hash === '#showroom' ? 'showroom' : 'home'
+      return window.location.pathname.replace(/\/+$/, '') === '/showroom' || window.location.hash === '#showroom' ? 'showroom' : 'home'
     }
     return 'home'
   })
 
   useEffect(() => {
     const handle = () => {
-      setView(window.location.pathname === '/showroom' || window.location.hash === '#showroom' ? 'showroom' : 'home')
+      setView(window.location.pathname.replace(/\/+$/, '') === '/showroom' || window.location.hash === '#showroom' ? 'showroom' : 'home')
     }
     window.addEventListener('popstate', handle)
     window.addEventListener('hashchange', handle)
