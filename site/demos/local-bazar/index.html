@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#160f19" />
+    <meta
+      name="description"
+      content="Discover independent shops, neighborhood favorites, and makers near you with Local Bazar."
+    />
+    <title>Local Bazar — Find Your Neighborhood Favorites</title>
+    
+    
+    
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="Local Bazar home">
+        <span class="brand-mark" aria-hidden="true">LB</span>
+        <span>Local Bazar</span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#pricing">Pricing</a>
+      </nav>
+      <a class="button button-small header-cta" href="#pricing">Explore the bazar <span>↗</span></a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-glow"></div>
+        <div class="stars" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="eyebrow"><span class="pulse-dot"></span> Good things are closer than you think / Portfolio demo</div>
+          <h1>Your neighborhood is full of <span>favorite finds.</span></h1>
+          <p>
+            Meet the independent shops, brilliant makers, and delicious little places that make your neighborhood feel like yours.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#features">Explore local shops <span>→</span></a>
+            <a class="button button-outline" href="#contact">List your business</a>
+          </div>
+          <p class="demo-disclaimer">Fictional directory concept. Sample dashboard data, reviews and pricing only. No live listings or transactions.</p>
+          <div class="hero-proof"><span class="avatar-stack"><i>J</i><i>P</i><i>A</i></span> Neighbors supporting neighbors</div>
+        </div>
+        <div class="dashboard-wrap" aria-label="Local Bazar neighborhood shop preview">
+          <div class="dashboard">
+            <aside class="dash-sidebar">
+              <div class="dash-brand"><span class="mini-mark">L</span> local bazar</div>
+              <div class="dash-workspace">Your neighborhood <b>⌄</b></div>
+              <div class="dash-nav active"><i>▦</i> Discover</div>
+              <div class="dash-nav"><i>♡</i> Saved shops <small>4</small></div>
+              <div class="dash-nav"><i>♙</i> Local makers</div>
+              <div class="dash-nav"><i>▣</i> My orders</div>
+              <div class="dash-nav"><i>⌕</i> Categories</div>
+              <div class="dash-nav"><i>☆</i> Favorites</div>
+              <div class="dash-nav"><i>⚙</i> My account</div>
+            </aside>
+            <div class="dash-main">
+              <div class="dash-top"><span>Good morning, Alex 👋</span><span class="dash-date">Around North Park <b>⌖ Change area</b></span></div>
+              <div class="dash-summary">
+                <div><small>Nearby shops</small><strong>248</strong><em>↗ 12 new</em></div>
+                <div><small>Local favorites</small><strong>36</strong><em>↗ 8 this week</em></div>
+                <div><small>Market events</small><strong>12</strong><em>↗ This month</em></div>
+                <div><small>Happy neighbors</small><strong>4.9</strong><em>★ Local love</em></div>
+              </div>
+              <div class="dash-columns">
+                <div class="dash-panel chart-panel">
+                  <div class="panel-title">Neighborhood favorites <span>Last 30 days⌄</span></div>
+                  <div class="chart-labels"><span>160</span><span>120</span><span>80</span><span>40</span></div>
+                  <svg viewBox="0 0 620 180" role="img" aria-label="Neighborhood shop discovery chart">
+                    <defs><linearGradient id="chartFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d89569" stop-opacity=".28"/><stop offset="1" stop-color="#d89569" stop-opacity="0"/></linearGradient></defs>
+                    <path d="M0 142 C38 132 48 94 91 108 S151 132 190 96 S248 110 286 74 S346 112 384 68 S444 78 480 48 S536 81 570 30 S604 43 620 18 V180 H0Z" fill="url(#chartFill)"/>
+                    <path d="M0 142 C38 132 48 94 91 108 S151 132 190 96 S248 110 286 74 S346 112 384 68 S444 78 480 48 S536 81 570 30 S604 43 620 18" fill="none" stroke="#c36b42" stroke-width="3"/>
+                  </svg>
+                  <div class="chart-x"><span>May 14</span><span>May 20</span><span>May 26</span><span>Jun 1</span><span>Jun 7</span><span>Jun 12</span></div>
+                </div>
+                <div class="dash-panel activity-panel">
+                  <div class="panel-title">Recent activity <span>View all →</span></div>
+                  <div class="activity"><b class="activity-icon violet">✦</b><span><strong>New neighborhood find</strong><small>Fern &amp; Found · 2 min ago</small></span></div>
+                  <div class="activity"><b class="activity-icon green">♡</b><span><strong>Added to favorites</strong><small>Sunday Market · 18 min ago</small></span></div>
+                  <div class="activity"><b class="activity-icon blue">⌖</b><span><strong>Pop-up around the corner</strong><small>Maker's Row · 1 hour ago</small></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button class="play-button" type="button" aria-label="Play the Local Bazar animated tour" aria-haspopup="dialog">
+            <span>▶</span>
+          </button>
+          <div class="play-caption">A little look around <span>↗</span></div>
+          <div class="float-card float-card-left"><span class="float-icon">✦</span><span><strong>New local favorite</strong><small>Just now · Fern &amp; Found</small></span><b class="green-dot"></b></div>
+          <div class="float-card float-card-right"><span class="float-icon green-bg">♡</span><span><strong>Neighbor approved</strong><small>★★★★★ &nbsp; “Such a lovely shop!”</small></span></div>
+        </div>
+        <div class="hero-bottom-fade"></div>
+      </section>
+
+      <div class="local-marquee" aria-hidden="true">
+        <div class="local-marquee-track">
+          <span>Independent shops</span><i>✿</i><span>Neighborhood makers</span><i>✦</i><span>Saturday markets</span><i>✿</i><span>Little local finds</span><i>✦</i><span>Good things close to home</span><i>✿</i>
+          <span>Independent shops</span><i>✿</i><span>Neighborhood makers</span><i>✦</i><span>Saturday markets</span><i>✿</i><span>Little local finds</span><i>✦</i><span>Good things close to home</span><i>✿</i>
+        </div>
+      </div>
+
+      <section class="section gap-section">
+        <div class="section-inner">
+          <div class="section-heading centered">
+            <span class="eyebrow eyebrow-dark">The neighborhood is waiting</span>
+            <h2>Big-box shopping gets old. <span>Local feels different.</span></h2>
+            <p>Find thoughtful gifts, everyday essentials, and one-of-a-kind spots without another endless search.</p>
+          </div>
+          <div class="leak-grid">
+            <article class="leak-card"><span class="card-icon red">⌕</span><h3>Too much scrolling</h3><p>Find the neighborhood spots worth stepping away from your feed for.</p></article>
+            <article class="leak-card"><span class="card-icon orange">✿</span><h3>Same old selection</h3><p>Meet local makers and small shops with finds you won't see everywhere.</p></article>
+            <article class="leak-card"><span class="card-icon blue">⌖</span><h3>Hard to shop nearby</h3><p>Explore the good stuff around the corner, all in one place.</p></article>
+            <article class="leak-card"><span class="card-icon pink">♡</span><h3>Wondering who's good</h3><p>Read notes from neighbors who have already found a favorite.</p></article>
+            <article class="leak-card"><span class="card-icon purple">✦</span><h3>Hidden local gems</h3><p>Give independent shops a place to be discovered and remembered.</p></article>
+            <article class="leak-card"><span class="card-icon green">♧</span><h3>Shopping without a story</h3><p>Know the people, places, and care behind the things you bring home.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section product-section" id="features">
+        <div class="section-inner">
+          <div class="section-heading centered">
+            <span class="eyebrow eyebrow-dark">A little more local</span>
+            <h2>Find the good stuff, <span>right around the corner</span></h2>
+            <p>Browse neighborhood shops, meet the makers, and make your next find a local one.</p>
+          </div>
+          <div class="product-grid">
+            <article class="product-card">
+              <div class="product-icon purple-bg">⌕</div><h3>Find your next favorite</h3>
+              <p>Explore independent shops, lovely cafés, and local services selected for your neighborhood.</p>
+              <ul><li>Browse nearby businesses</li><li>Explore by category</li><li>Find something new each week</li></ul>
+            </article>
+            <article class="product-card">
+              <div class="product-icon blue-bg">⌖</div><h3>Your neighborhood, mapped</h3>
+              <p>Get a feel for what's around you and plan a lovely little local outing.</p>
+              <ul><li>Explore nearby places</li><li>Find shops by location</li><li>Make a day of it</li></ul>
+            </article>
+            <article class="product-card">
+              <div class="product-icon orange-bg">✿</div><h3>Meet the people behind it</h3>
+              <p>Discover the independent owners and makers who make your town one of a kind.</p>
+              <ul><li>Get to know local makers</li><li>Learn each shop's story</li><li>Support independent craft</li></ul>
+            </article>
+            <article class="product-card">
+              <div class="product-icon pink-bg">♡</div><h3>Good finds, saved for later</h3>
+              <p>Keep the places you love close and share your newest neighborhood discovery.</p>
+              <ul><li>Save favorite spots</li><li>Share finds with friends</li><li>Come back when you're nearby</li></ul>
+            </article>
+          </div>
+          <a class="text-link" href="#pricing">Explore all features <span>→</span></a>
+        </div>
+      </section>
+
+      <section class="section autopilot-section">
+        <div class="section-inner">
+          <div class="section-heading centered">
+            <span class="eyebrow eyebrow-dark">A better kind of browsing</span>
+            <h2>A lovely local find is <span>just around the corner</span></h2>
+            <p>From the first browse to the next visit, make shopping close to home feel effortless.</p>
+          </div>
+          <div class="feature-layout">
+            <div class="feature-list" role="tablist" aria-label="Ways to explore Local Bazar">
+              <button class="feature-tab active" role="tab" aria-selected="true" data-feature="follow"><span>01</span> Browse neighborhood shops <b>↗</b></button>
+              <button class="feature-tab" role="tab" aria-selected="false" data-feature="reviews"><span>02</span> Read neighbor recommendations <b>↗</b></button>
+              <button class="feature-tab" role="tab" aria-selected="false" data-feature="calls"><span>03</span> Find a shop nearby <b>↗</b></button>
+              <button class="feature-tab" role="tab" aria-selected="false" data-feature="calendar"><span>04</span> Plan a local day out <b>↗</b></button>
+              <button class="feature-tab" role="tab" aria-selected="false" data-feature="inbox"><span>05</span> Save your favorite spots <b>↗</b></button>
+              <button class="feature-tab" role="tab" aria-selected="false" data-feature="database"><span>06</span> Meet the local makers <b>↗</b></button>
+              <button class="feature-tab" role="tab" aria-selected="false" data-feature="websites"><span>07</span> Explore independent stores <b>↗</b></button>
+              <button class="feature-tab" role="tab" aria-selected="false" data-feature="forms"><span>08</span> Find thoughtful gifts <b>↗</b></button>
+              <button class="feature-tab" role="tab" aria-selected="false" data-feature="campaigns"><span>09</span> See what's on this week <b>↗</b></button>
+            </div>
+            <div class="feature-preview">
+              <div class="preview-top"><span class="preview-dots">● ● ●</span><span>Local Bazar / <b id="feature-name">Browse neighborhood shops</b></span><span>•••</span></div>
+              <div class="preview-body">
+                <div class="preview-sidebar"><i>▦</i><i>◷</i><i>♙</i><i>▣</i><i>⌘</i><i>⚙</i></div>
+                <div class="preview-content">
+                  <h3 id="preview-title">Find a new favorite around the corner</h3>
+                  <p id="preview-description">Explore the shops and makers that bring your neighborhood to life.</p>
+                  <div class="automation-flow"><div class="flow-node"><span class="flow-symbol">⌕</span><b>Explore</b><small>Browse your area</small></div><div class="flow-connector">→</div><div class="flow-node highlighted"><span class="flow-symbol">✿</span><b>Local Bazar</b><small>Meet local makers</small></div><div class="flow-connector">→</div><div class="flow-node"><span class="flow-symbol">♡</span><b>Save a favorite</b><small>Plan your next visit</small></div></div>
+                  <div class="preview-status"><span class="green-dot"></span> Made for your neighborhood <span>Close to home</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section needs-section" id="how-it-works">
+        <div class="section-inner">
+          <div class="section-heading centered light-heading">
+            <span class="eyebrow">A little love goes a long way</span>
+            <h2>Five ways to make your neighborhood <span>feel closer</span></h2>
+          </div>
+          <div class="needs-grid">
+            <article class="need-card"><span>01</span><div class="need-art art-traffic">⌕</div><h3>DISCOVER</h3><p>Start close to home and find the independent places you might otherwise walk right past.</p></article>
+            <article class="need-card"><span>02</span><div class="need-art art-capture">✿</div><h3>MEET</h3><p>Get to know the makers, shopkeepers, and neighbors behind the places you love.</p></article>
+            <article class="need-card"><span>03</span><div class="need-art art-nurture">♡</div><h3>SAVE</h3><p>Keep the shops and little discoveries you want to come back to close at hand.</p></article>
+            <article class="need-card"><span>04</span><div class="need-art art-convert">⌖</div><h3>VISIT</h3><p>Turn a quick browse into a lovely local outing with your neighborhood as the guide.</p></article>
+            <article class="need-card"><span>05</span><div class="need-art art-refer">✦</div><h3>SHARE</h3><p>Pass along a favorite find and help the places you love meet their next regular.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section difficult-section">
+        <div class="section-inner difficult-layout">
+          <div class="section-heading">
+            <span class="eyebrow eyebrow-dark">Make room for the good stuff</span>
+            <h2>Finding local favorites shouldn't feel like <span>work</span></h2>
+            <p>Less searching, fewer missed turns. Local Bazar makes it easy to find, save, and visit your neighborhood's best small businesses.</p>
+            <div class="cost-total"><small>One neighborhood, plenty to discover</small><strong>Close<span>to home</span></strong><span class="save-badge">Made for local</span></div>
+          </div>
+          <div class="tool-stack">
+            <div class="tool-row"><span class="tool-logo">☕</span><span>Independent coffee shops</span><b>Meet <small>your new regular</small></b></div>
+            <div class="tool-row"><span class="tool-logo blue">✿</span><span>Florists &amp; plant stores</span><b>Find <small>a little color</small></b></div>
+            <div class="tool-row"><span class="tool-logo orange">♨</span><span>Neighborhood bakeries</span><b>Taste <small>something lovely</small></b></div>
+            <div class="tool-row"><span class="tool-logo pink">◇</span><span>Vintage &amp; secondhand</span><b>Uncover <small>a good find</small></b></div>
+            <div class="tool-row"><span class="tool-logo green">♧</span><span>Artisans &amp; makers</span><b>Meet <small>the maker</small></b></div>
+            <div class="tool-row"><span class="tool-logo purple">☆</span><span>Bookshops &amp; stationery</span><b>Turn <small>a new page</small></b></div>
+            <div class="tool-row"><span class="tool-logo yellow">♧</span><span>Farm stands &amp; markets</span><b>Pick <small>something fresh</small></b></div>
+            <div class="tool-row"><span class="tool-logo">♧</span><span>Home &amp; gift boutiques</span><b>Choose <small>something thoughtful</small></b></div>
+            <div class="tool-row"><span class="tool-logo blue">✦</span><span>Local experiences</span><b>Plan <small>a day out</small></b></div>
+            <div class="tool-row"><span class="tool-logo pink">♡</span><span>Independent favorites</span><b>Love <small>where you live</small></b></div>
+            <div class="tool-total"><span>Good things are closer than you think.</span><b>Local Bazar <span>✦</span></b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section quote-section">
+        <div class="section-inner quote-inner">
+          <div class="quote-copy">
+            <span class="eyebrow">A little love for local</span>
+            <h2>It's the small places that make a neighborhood <span>feel like home</span></h2>
+            <p class="large-quote">“I found a tiny bakery two blocks from my apartment that I had walked past for years. Now Saturday coffee and a warm cardamom bun are our little neighborhood ritual.”</p>
+            <div class="quote-author"><span class="testimonial-avatar" aria-hidden="true">JM</span><span><b>Jamie Morgan</b><small>North Park neighbor</small></span></div>
+          </div>
+          <div class="quote-stat-card">
+            <div class="stat-orbit"><div class="orbit-center">LB</div><span class="orbit-tag tag-one">Little shops</span><span class="orbit-tag tag-two">Good neighbors</span><span class="orbit-tag tag-three">Lovely finds</span></div>
+            <p>Every neighborhood has a story. Find a new corner of yours to fall for.</p>
+            <div class="stats-row"><div><strong>WANDER</strong><small>Find a new place</small></div><div><strong>MEET</strong><small>Know your neighbors</small></div><div><strong>LOVE</strong><small>Shop close to home</small></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section steps-section">
+        <div class="section-inner">
+          <div class="section-heading centered"><span class="eyebrow eyebrow-dark">An easy way to shop close to home</span><h2>Your next local favorite is <span>three little steps away</span></h2></div>
+          <div class="steps-grid">
+            <article class="step-card"><div class="step-number">01</div><div class="step-illustration trial-illustration"><span>⌕</span><i>✓</i></div><h3>1. Explore your area</h3><p>Take a look around your neighborhood and find a shop, market, or maker that catches your eye.</p></article>
+            <article class="step-card"><div class="step-number">02</div><div class="step-illustration connect-illustration"><span>⌖</span><i>↔</i><b>✿</b></div><h3>2. Meet your new favorite</h3><p>Get to know the people behind the counter and the care they put into what they do.</p></article>
+            <article class="step-card"><div class="step-number">03</div><div class="step-illustration scale-illustration"><span>♡</span><i>✦</i></div><h3>3. Make it a local ritual</h3><p>Come back, bring a friend, and let your neighborhood become part of your everyday.</p></article>
+          </div>
+          <div class="centered"><a class="button" href="#features">Find your next favorite <span>→</span></a></div>
+        </div>
+      </section>
+
+      <section class="section ceo-section">
+        <div class="section-inner ceo-layout">
+          <div class="ceo-image-wrap"><div class="market-illustration" aria-hidden="true"><div class="market-sun"></div><div class="market-cloud cloud-one"></div><div class="market-cloud cloud-two"></div><div class="market-shop"><div class="shop-awning"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="shop-sign">LOCAL<br />FINDS</div><div class="shop-window"></div><div class="shop-door"></div></div><div class="market-pot pot-one">✿</div><div class="market-pot pot-two">♧</div><div class="market-ground"></div></div><div class="ceo-image-caption"><span class="brand-mark">LB</span><span><b>A note from the neighborhood</b><small>Made for people who love local</small></span></div></div>
+          <div class="ceo-copy">
+            <span class="eyebrow eyebrow-dark">A note from the neighborhood</span>
+            <h2>A good neighborhood is built one <span>small shop at a time</span></h2>
+            <p>Local Bazar began with a simple thought: the places that make a neighborhood special shouldn't be the hardest ones to find. They are the corner bakery that remembers your order, the maker who turns a hobby into something beautiful, and the shopkeeper who always has a good recommendation.</p>
+            <p>We made a little space to bring those places together. Not another endless feed or big-box directory — just an easy way to discover the independent shops, local makers, and neighborhood favorites right around you.</p>
+            <p class="ceo-list-heading">So take a little look around:</p>
+            <ol class="ceo-list"><li>Find a neighborhood near you</li><li>Meet the people and places in it</li><li>Take home something local</li></ol>
+            <p>Every visit keeps a little more of your neighborhood's character right where it belongs. We hope you find somewhere new to love.</p>
+            <a class="text-link" href="#features">Explore the neighborhood <span>→</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section integrations-section">
+        <div class="section-inner centered">
+          <span class="eyebrow eyebrow-dark">Good things grow together</span>
+          <h2>Meet the makers of <span>your neighborhood</span></h2>
+          <div class="integration-orbit" aria-label="A neighborhood map of local shops and makers">
+            <div class="orbit-ring"></div><div class="integration-center"><span class="brand-mark">LB</span></div>
+            <span class="integration-logo logo-hub">CAFÉ</span><span class="integration-logo logo-google">✿</span><span class="integration-logo logo-meta">♡</span><span class="integration-logo logo-stripe">✦</span><span class="integration-logo logo-cal">⌂</span><span class="integration-logo logo-zap">♧</span><span class="integration-logo logo-mail">☕</span><span class="integration-logo logo-tw">◇</span>
+          </div>
+          <p>From the morning coffee stop to the little shop you haven't found yet.</p>
+        </div>
+      </section>
+
+      <section class="section resource-section">
+        <div class="section-inner resource-card">
+          <div class="resource-copy"><span class="eyebrow">A little guide to shopping local</span><h2>Your neighborhood, <span>one lovely find at a time.</span></h2><p>Looking for a thoughtful gift, a fresh loaf, or a new weekend ritual? Start with the small businesses just around your corner.</p><p>Local Bazar brings the independent places in your neighborhood together, so a good local find is always close at hand.</p><ul><li>Find shops and makers near you.</li><li>Browse cafés, markets, gifts, and more.</li><li>Save a favorite and plan your next visit.</li></ul><a class="button" href="#features">Explore the neighborhood <span>→</span></a></div>
+          <div class="ebook-wrap" aria-hidden="true"><div class="neighborhood-card"><div class="map-scribble"></div><span class="map-pin pin-a">☕</span><span class="map-pin pin-b">✿</span><span class="map-pin pin-c">◇</span><div class="map-note"><b>TAKE THE<br />SCENIC ROUTE</b><small>A little local guide</small><span class="brand-mark">LB</span></div></div></div>
+        </div>
+      </section>
+
+      <section class="section pricing-section" id="pricing">
+        <div class="section-inner">
+          <div class="section-heading centered"><span class="eyebrow eyebrow-dark">For local businesses, too</span><h2>Put your shop on <span>the neighborhood map</span></h2><p>Simple listing plans for independent shops, makers, and neighborhood favorites.</p></div>
+          <div class="billing-toggle" role="group" aria-label="Billing period"><button class="billing-button active" data-billing="monthly">Monthly</button><button class="billing-button" data-billing="yearly">Yearly <span>Save 2 months</span></button></div>
+          <div class="pricing-grid">
+            <article class="price-card"><div class="plan-icon">✦</div><h3>Corner Shop</h3><p>A welcoming home for one independent shop or maker.</p><div class="price"><strong data-month="0" data-year="0">$0</strong><span>/ Per Month</span></div><p class="billing-note">Always free</p><a class="button button-light" href="#contact">Add your shop <span>→</span></a><h4>Listing includes</h4><ul><li>Your shop name and location</li><li>Business hours and contact info</li><li>One photo and shop description</li><li>Category and neighborhood tags</li><li>Customer discovery listing</li></ul></article>
+            <article class="price-card price-featured"><div class="popular-label">Most Popular</div><div class="plan-icon">✦</div><h3>Market Stall</h3><p>More ways to show the neighborhood what makes you special.</p><div class="price"><strong data-month="19" data-year="190">$19</strong><span>/ Per Month</span></div><p class="billing-note">Billed monthly</p><a class="button" href="#contact">Meet more neighbors <span>→</span></a><h4>Everything in Corner Shop, plus</h4><ul><li>More photos for your listing</li><li>Featured in category browsing</li><li>Share seasonal offers and events</li><li>Highlight your maker story</li><li>Monthly listing insights</li></ul></article>
+            <article class="price-card"><div class="plan-icon">✦</div><h3>Main Street</h3><p>A little extra spotlight for a busy neighborhood favorite.</p><div class="price"><strong data-month="49" data-year="490">$49</strong><span>/ Per Month</span></div><p class="billing-note">Billed monthly</p><a class="button button-light" href="#contact">Grow your local reach <span>→</span></a><h4>Everything in Market Stall, plus</h4><ul><li>Neighborhood feature placement</li><li>Unlimited photos and updates</li><li>Promote events and new arrivals</li><li>Customer story highlights</li><li>Priority listing support</li></ul></article>
+          </div>
+          <p class="pricing-footnote">Pricing shown is sample content for this design. Plans and features can be tailored to your business.</p>
+        </div>
+      </section>
+
+      <section class="section testimonial-section" id="testimonials">
+        <div class="section-inner">
+          <div class="section-heading centered light-heading"><span class="eyebrow">Sample stories from the neighborhood</span><h2>A few kind words from <span>Local Bazar neighbors</span></h2><p>Little discoveries, lovely local shops, and the people who make a place feel like home.</p></div>
+          <div class="testimonial-grid" id="testimonial-list" aria-live="polite" aria-atomic="true"></div>
+          <div class="testimonial-controls"><button class="testimonial-prev" aria-label="Previous testimonials">←</button><span><b>01</b> / 03</span><button class="testimonial-next" aria-label="Next testimonials">→</button></div>
+        </div>
+      </section>
+
+      <section class="section faq-section">
+        <div class="section-inner faq-layout">
+          <div class="section-heading"><span class="eyebrow eyebrow-dark">Questions? We've got answers</span><h2>A few things you might <span>want to know</span></h2><p>Here are a few quick answers about finding your way around Local Bazar.</p><a class="text-link" href="#contact">Still curious? Say hello <span>→</span></a></div>
+          <div class="faq-list">
+            <details open><summary>What can I find on Local Bazar?</summary><p>A little bit of everything local: independent shops, cafés, makers, markets, gifts, and neighborhood services.</p></details>
+            <details><summary>How do I find places near me?</summary><p>Choose a neighborhood or browse by the kind of place you have in mind. Local Bazar is designed to make nearby discoveries easy.</p></details>
+            <details><summary>Can I save places I like?</summary><p>Yes. Save the places that catch your eye and keep your next local outing close at hand.</p></details>
+            <details><summary>How can I add my shop?</summary><p>Choose a listing plan above and get in touch with the details of your shop. We can help you make your neighborhood listing feel like you.</p></details>
+            <details><summary>Are the testimonials real?</summary><p>The stories on this page are sample content created for the Local Bazar design. Replace them with verified customer testimonials before publishing.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section final-cta" id="contact">
+        <div class="cta-orb orb-a"></div><div class="cta-orb orb-b"></div>
+        <div class="section-inner centered"><span class="eyebrow">Your neighborhood is calling</span><h2>Good things are closer than <span>you think.</span></h2><p>Find your new favorite spot, meet the people behind it, and bring a little more local into your everyday.</p><div class="hero-actions"><a class="button" href="#features">Explore the neighborhood <span>→</span></a><a class="button button-outline" href="#pricing">Add your business</a></div><small>Independent shops · Local makers · Neighborhood favorites</small></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-inner footer-main">
+        <div class="footer-about"><a class="brand" href="#home"><span class="brand-mark">LB</span><span>Local Bazar</span></a><p>A little place for the independent shops, makers, and neighborhood favorites around you.</p><a href="#pricing" class="footer-phone">List your neighborhood shop</a></div>
+        <div class="footer-column"><h3>Explore</h3><a href="#features">Browse local shops</a><a href="#how-it-works">How it works</a><a href="#testimonials">Neighbor stories</a><a href="#pricing">List your business</a></div>
+        <div class="footer-column"><h3>Local Bazar</h3><a href="#contact">About us</a><a href="#contact">Community</a><a href="#contact">Get in touch</a><a href="#features">Shop categories</a></div>
+        <div class="footer-column"><h3>Good neighbors</h3><a href="#contact">Community guidelines</a><a href="#contact">Privacy</a><a href="#contact">Terms</a></div>
+        <div class="footer-newsletter"><h3>A little local inspiration</h3><p>Lovely new finds and neighborhood notes, now and then.</p><form class="newsletter-form"><label class="sr-only" for="email">Your email address</label><input id="email" name="email" type="email" value="guest@example.com" readonly aria-label="Fictional newsletter address" required /><button aria-label="Subscribe">→</button></form></div>
+      </div>
+      <div class="footer-bottom section-inner"><span>© 2026 Local Bazar. Made for the neighborhood.</span><span>Shop small. Feel close.</span><div><a href="#contact" aria-label="Instagram">◎</a><a href="#contact" aria-label="YouTube">▶</a></div></div>
+    </footer>
+    <dialog class="tour-dialog" aria-labelledby="tour-title">
+      <div class="tour-dialog-header">
+        <span class="tour-kicker"><span class="pulse-dot"></span> A QUICK NEIGHBORHOOD TOUR</span>
+        <button class="tour-close" type="button" aria-label="Close tour">×</button>
+      </div>
+      <div class="tour-dialog-body">
+        <div class="tour-stage" data-scene="0" aria-hidden="true">
+          <div class="tour-sun"></div>
+          <div class="tour-road road-one"></div>
+          <div class="tour-road road-two"></div>
+          <div class="tour-tree tree-one">✿</div>
+          <div class="tour-tree tree-two">♧</div>
+          <div class="tour-shop-card shop-cafe"><span>☕</span><small>Little Fern Café</small></div>
+          <div class="tour-shop-card shop-flower"><span>✿</span><small>Petal &amp; Stem</small></div>
+          <div class="tour-shop-card shop-maker"><span>◇</span><small>Good Clay Studio</small></div>
+          <div class="tour-walker">♙</div>
+          <div class="tour-stage-note"><span class="tour-step-number">01</span><b id="tour-scene-title">A neighborhood of little discoveries</b></div>
+        </div>
+        <div class="tour-copy">
+          <span class="eyebrow eyebrow-dark">LOCAL BAZAR · IN A MOMENT</span>
+          <h2 id="tour-title">Good things are <span>closer than you think.</span></h2>
+          <p id="tour-description">Take a little look around. The next place you love could be just around the corner.</p>
+          <div class="tour-step-controls" role="group" aria-label="Tour scenes">
+            <button type="button" class="tour-step active" data-tour-step="0" aria-label="Scene 1: discover">01</button>
+            <button type="button" class="tour-step" data-tour-step="1" aria-label="Scene 2: meet">02</button>
+            <button type="button" class="tour-step" data-tour-step="2" aria-label="Scene 3: make it yours">03</button>
+            <span class="tour-step-line"><i></i></span>
+          </div>
+          <button class="tour-play-toggle" type="button"><span aria-hidden="true">Ⅱ</span> Pause the tour</button>
+          <small class="tour-disclaimer">Animated preview · Sound-free, just like your favorite neighborhood stroll.</small>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>

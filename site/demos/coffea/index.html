@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'">
+  <script type="module" crossorigin src="./assets/js/polyfills-tlQdbihL.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Coffea — Free Responsive Coffee Shop Website. Artisanal coffees, handcrafted desserts, and fresh roasted beans.">
+  <meta name="theme-color" content="#130f0c">
+  <title>Coffea — Specialty Coffee Shop &amp; Bakery</title>
+
+  <!-- Google Fonts: Playfair Display + Outfit -->
+  
+  
+  
+
+  <script type="module" crossorigin src="./assets/js/index-OrlqM7ZN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/css/index-hovkgmPC.css">
+  <script type="module">import.meta.url;import("_").catch(()=>1);(async function*(){})().next();if(location.protocol!="file:"){window.__vite_is_modern_browser=true}</script>
+  <script type="module">!function(){if(window.__vite_is_modern_browser)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill"),n=document.createElement("script");n.src=e.src,n.onload=function(){System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))},document.body.appendChild(n)}();</script>
+<style>
+  .author-avatar.monogram { display:grid; place-items:center; border-radius:50%; background:#50382b; color:#fff6e7; font-weight:600; flex-shrink:0 }
+  .author-avatar.monogram:nth-child(1){font-size:15px}
+  @media(min-width:901px) {
+    .coffea-app .hero-section {background-size:100% 100%,62% auto; background-position:center,right center; background-image:linear-gradient(90deg,#1a1614 38%,rgba(26,22,20,.75) 46%,transparent 72%),url('./images/hero.jpg')}
+  }
+</style></head>
+
+<body class="coffea-app">
+
+  <!-- ─── 00 / TOP HAIRLINE SCROLL PROGRESS BAR ─── -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- ─── 01 / TOP NAVIGATION BAR ─── -->
+  <header class="header" id="site-header">
+    <div class="header__inner">
+      <a href="#hero" class="brand-logo" aria-label="Coffea Homepage">coffea</a>
+
+      <nav class="nav-links" id="main-nav" aria-label="Main navigation">
+        <a href="#hero" class="nav-item nav-item--active">HOME</a>
+        <a href="#special-coffee" class="nav-item">COFFEE</a>
+        <a href="#special-dessert" class="nav-item">BAKERY</a>
+        <a href="#beans-promo" class="nav-item">SHOP</a>
+        <a href="#testimonials" class="nav-item">ABOUT</a>
+        <button class="nav-item nav-item--btn" id="open-login-btn" type="button">DEMO LOGIN</button>
+      </nav>
+
+      <div class="header__actions">
+        <!-- Search Button (White circular pill matching Figma) -->
+        <button class="icon-circle-btn icon-circle-btn--search" id="open-search-btn" aria-label="Open search dialog" type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Cart / Order Button with Badge -->
+        <button class="icon-circle-btn icon-circle-btn--cart" id="open-cart-btn" aria-label="View current order"
+          type="button">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-badge" id="cart-counter">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="main-nav"
+          aria-label="Toggle navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ─── 02 / HERO SECTION (EXACT FIGMA DESIGN) ─── -->
+    <section class="hero-section" id="hero">
+      <div class="hero-container">
+
+        <div class="hero-content scroll-reveal" id="hero-content">
+          <span class="hero-kicker">WELCOME / PORTFOLIO DEMO</span>
+          <h1 class="hero-heading">
+            We serve the<br>
+            richest coffee in<br>
+            the city!
+          </h1>
+          <p class="hero-description">
+            From the first crack of a roasted bean to the last sip, discover a little ritual worth slowing down for.
+          </p>
+          <p class="portfolio-demo-note">Fictional café showcase. Sample menu and reviews only; no real orders, payments, accounts or subscriptions.</p>
+          <div class="hero-cta-wrap">
+            <a href="#special-coffee" class="btn btn-pill-white">Order Now</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" id="hero-visual" aria-hidden="true">
+          <!-- Subtle steam rising naturally from the background's latte cup -->
+          <div class="latte-steam-wrap" id="latte-steam-wrap">
+            <span class="steam-wisp steam-wisp--1"></span>
+            <span class="steam-wisp steam-wisp--2"></span>
+            <span class="steam-wisp steam-wisp--3"></span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="bean-story" id="bean-story" aria-labelledby="bean-story-heading">
+      <div class="bean-story__copy scroll-reveal">
+        <span class="bean-story__eyebrow">THE ART OF THE BEAN</span>
+        <h2 id="bean-story-heading">Good things<br>take their time.</h2>
+        <p>From selecting the beans to finding their perfect roast, each cup begins with a little attention to detail.</p>
+        <a class="bean-story__link" href="#special-coffee">Discover our coffee <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="bean-story__stage" id="bean-story-stage" aria-hidden="true">
+        <div class="bean-story__ring"></div>
+        <div class="bean-story__fallback"></div>
+        <canvas id="bean-story-canvas"></canvas>
+        <span class="bean-story__caption">ORIGIN / ROAST / AROMA</span>
+      </div>
+    </section>
+
+    <!-- ─── 02.5 / TRUST METRICS BAR (SMOOTH SCROLL COUNTER) ─── -->
+    <section class="trust-metrics-section" id="trust-metrics" aria-label="Coffea Highlights">
+      <div class="trust-metrics-container">
+
+        <div class="metric-item scroll-reveal">
+          <div class="metric-value-wrap">
+            <span class="metric-num" data-target="14">0</span><span class="metric-suffix">+</span>
+          </div>
+          <span class="metric-label">Years Roasting</span>
+        </div>
+
+        <div class="metric-divider" aria-hidden="true"></div>
+
+        <div class="metric-item scroll-reveal">
+          <div class="metric-value-wrap">
+            <span class="metric-num" data-target="52">0</span><span class="metric-suffix">k+</span>
+          </div>
+          <span class="metric-label">Cups Handcrafted</span>
+        </div>
+
+        <div class="metric-divider" aria-hidden="true"></div>
+
+        <div class="metric-item scroll-reveal">
+          <div class="metric-value-wrap">
+            <span class="metric-num" data-target="100">0</span><span class="metric-suffix">%</span>
+          </div>
+          <span class="metric-label">Traceable Organic</span>
+        </div>
+
+        <div class="metric-divider" aria-hidden="true"></div>
+
+        <div class="metric-item scroll-reveal">
+          <div class="metric-value-wrap">
+            <span class="metric-num" data-target="4.9" data-decimals="1">0.0</span><span class="metric-suffix">★</span>
+          </div>
+          <span class="metric-label">Sample reviews</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── 03 / CATEGORIES BAR ─── -->
+    <section class="category-strip-section" id="categories" aria-label="Menu Categories">
+      <div class="category-strip-container reveal-stagger">
+
+        <button class="category-card category-card--active" data-category="hot-coffee" type="button">
+          <div class="category-icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8h1a4 4 0 0 1 0 8h-1"></path>
+              <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path>
+              <line x1="6" y1="1" x2="6" y2="4"></line>
+              <line x1="10" y1="1" x2="10" y2="4"></line>
+              <line x1="14" y1="1" x2="14" y2="4"></line>
+            </svg>
+          </div>
+          <span class="category-label">Hot Coffee</span>
+        </button>
+
+        <button class="category-card" data-category="cold-coffee" type="button">
+          <div class="category-icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 3h10l-2 18H9L7 3z"></path>
+              <line x1="5" y1="3" x2="19" y2="3"></line>
+              <line x1="12" y1="1" x2="15" y2="8"></line>
+              <path d="M8 11h8"></path>
+            </svg>
+          </div>
+          <span class="category-label">Cold Coffee</span>
+        </button>
+
+        <button class="category-card" data-category="cup-coffee" type="button">
+          <div class="category-icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 3h12l-1.5 17a2 2 0 0 1-2 1.8H9.5a2 2 0 0 1-2-1.8L6 3z"></path>
+              <path d="M4 3h16"></path>
+              <path d="M6 7h12"></path>
+            </svg>
+          </div>
+          <span class="category-label">Cup Coffee</span>
+        </button>
+
+        <button class="category-card" data-category="dessert" type="button">
+          <div class="category-icon-wrap" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"></path>
+              <path d="M4 16s2-1 4-1 4 1 4 1 2-1 4-1 4 1 4 1"></path>
+              <path d="M2 21h20"></path>
+              <circle cx="12" cy="7" r="2"></circle>
+              <line x1="12" y1="9" x2="12" y2="11"></line>
+            </svg>
+          </div>
+          <span class="category-label">Dessert</span>
+        </button>
+
+      </div>
+    </section>
+
+    <!-- ─── 04 / OUR SPECIAL COFFEE ─── -->
+    <section class="product-section" id="special-coffee" aria-labelledby="coffee-title">
+      <div class="section-container">
+
+        <div class="section-header-row scroll-reveal">
+          <h2 class="section-title" id="coffee-title">OUR SPECIAL COFFEE</h2>
+
+          <div class="carousel-nav-controls" aria-label="Coffee carousel controls">
+            <button class="carousel-arrow prev" data-track="coffee-track" aria-label="Previous coffee items">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button class="carousel-arrow next" data-track="coffee-track" aria-label="Next coffee items">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport">
+          <div class="products-grid carousel-track reveal-stagger" id="coffee-track" role="list">
+
+            <!-- Item 1: Lungo Coffee -->
+            <article class="product-card" data-category="hot-coffee" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/coffee-1.jpg" alt="Lungo coffee in a ceramic cup" class="product-img" loading="lazy">
+                <button class="wishlist-btn" aria-label="Save Lungo coffee to favorites" data-id="c-1">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">Lungo coffee</h3>
+                <p class="product-desc">Rich double shot espresso pulled with extended water volume for aromatic
+                  smoothness.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 200</span>
+                  <button class="btn btn-order" data-id="c-1" data-name="Lungo coffee" data-price="200"
+                    data-img="./images/coffee-1.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 2: Caramel Macchiato -->
+            <article class="product-card" data-category="hot-coffee" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/coffee-2.jpg" alt="Caramel Macchiato with vanilla and espresso" class="product-img"
+                  loading="lazy">
+                <button class="wishlist-btn" aria-label="Save Caramel Macchiato to favorites" data-id="c-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">Caramel Macchiato</h3>
+                <p class="product-desc">Steamed velvety milk marked with intense espresso and crowned with artisanal
+                  buttery caramel drizzle.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 240</span>
+                  <button class="btn btn-order" data-id="c-2" data-name="Caramel Macchiato" data-price="240"
+                    data-img="./images/coffee-2.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 3: Vanilla Cappuccino -->
+            <article class="product-card" data-category="hot-coffee" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/coffee-3.jpg" alt="Vanilla Cappuccino with dense foam" class="product-img"
+                  loading="lazy">
+                <button class="wishlist-btn" aria-label="Save Vanilla Cappuccino to favorites" data-id="c-3">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">Vanilla Cappuccino</h3>
+                <p class="product-desc">Equal parts bold espresso, hot milk, and thick foam dusted with real Madagascar
+                  vanilla pod.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 220</span>
+                  <button class="btn btn-order" data-id="c-3" data-name="Vanilla Cappuccino" data-price="220"
+                    data-img="./images/coffee-3.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 4: Hazelnut Flat White -->
+            <article class="product-card" data-category="hot-coffee" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/coffee-4.jpg" alt="Hazelnut Flat White with latte art" class="product-img"
+                  loading="lazy">
+                <button class="wishlist-btn" aria-label="Save Hazelnut Flat White to favorites" data-id="c-4">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">Hazelnut Flat White</h3>
+                <p class="product-desc">Delicate micro-foam infused with roasted Piedmont hazelnuts poured over a bold
+                  double ristretto.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 250</span>
+                  <button class="btn btn-order" data-id="c-4" data-name="Hazelnut Flat White" data-price="250"
+                    data-img="./images/coffee-4.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 5: Nitro Cascade Cold Brew -->
+            <article class="product-card" data-category="cold-coffee" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/coffee-5.jpg" alt="Iced cold brew coffee in a tall glass" class="product-img"
+                  loading="lazy">
+                <button class="wishlist-btn" aria-label="Save Nitro Cold Brew to favorites" data-id="c-5">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">Nitro Cold Brew</h3>
+                <p class="product-desc">18-hour cold steeped single-origin coffee infused with nitrogen for a creamy,
+                  naturally sweet head.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 260</span>
+                  <button class="btn btn-order" data-id="c-5" data-name="Nitro Cold Brew" data-price="260"
+                    data-img="./images/coffee-5.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 6: Single-Origin Espresso -->
+            <article class="product-card" data-category="cup-coffee" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/coffee-6.jpg" alt="Single-Origin Espresso cup with golden crema" class="product-img"
+                  loading="lazy">
+                <button class="wishlist-btn" aria-label="Save Single-Origin Espresso to favorites" data-id="c-6">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">Origin Espresso</h3>
+                <p class="product-desc">Washed Ethiopian Yirgacheffe pulling vibrant citrus sweetness, jasmine
+                  florality, and dark chocolate.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 180</span>
+                  <button class="btn btn-order" data-id="c-6" data-name="Origin Espresso" data-price="180"
+                    data-img="./images/coffee-6.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── 05 / OUR SPECIAL DESSERT ─── -->
+    <section class="product-section" id="special-dessert" aria-labelledby="dessert-title">
+      <div class="section-container">
+
+        <div class="section-header-row scroll-reveal">
+          <h2 class="section-title" id="dessert-title">OUR SPECIAL DESSERT</h2>
+
+          <div class="carousel-nav-controls" aria-label="Dessert carousel controls">
+            <button class="carousel-arrow prev" data-track="dessert-track" aria-label="Previous dessert items">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+            <button class="carousel-arrow next" data-track="dessert-track" aria-label="Next dessert items">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="carousel-viewport">
+          <div class="products-grid carousel-track reveal-stagger" id="dessert-track" role="list">
+
+            <!-- Dessert 1: French Butter Croissant -->
+            <article class="product-card" data-category="dessert" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/dessert-1.jpg" alt="Golden baked butter croissant" class="product-img" loading="lazy">
+                <button class="wishlist-btn" aria-label="Save Butter Croissant to favorites" data-id="d-1">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">Butter Croissant</h3>
+                <p class="product-desc">Authentic flaky French pastry laminated with pure cultured Normandy butter,
+                  baked fresh every morning.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 160</span>
+                  <button class="btn btn-order" data-id="d-1" data-name="Butter Croissant" data-price="160"
+                    data-img="./images/dessert-1.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dessert 2: Classic Tiramisu -->
+            <article class="product-card" data-category="dessert" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/dessert-2.jpg" alt="Classic Italian Tiramisu" class="product-img" loading="lazy">
+                <button class="wishlist-btn" aria-label="Save Classic Tiramisu to favorites" data-id="d-2">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">Classic Tiramisu</h3>
+                <p class="product-desc">Espresso-drenched Savoiardi biscuits layered with light mascarpone mousse and
+                  Valrhona cocoa.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 260</span>
+                  <button class="btn btn-order" data-id="d-2" data-name="Classic Tiramisu" data-price="260"
+                    data-img="./images/dessert-2.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dessert 3: New York Cheesecake -->
+            <article class="product-card" data-category="dessert" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/dessert-3.jpg" alt="New York Cheesecake with vanilla" class="product-img"
+                  loading="lazy">
+                <button class="wishlist-btn" aria-label="Save New York Cheesecake to favorites" data-id="d-3">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">New York Cheesecake</h3>
+                <p class="product-desc">Velvety dense cream cheese on a cinnamon-graham crust, kissed with real
+                  Madagascar vanilla bean.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 280</span>
+                  <button class="btn btn-order" data-id="d-3" data-name="New York Cheesecake" data-price="280"
+                    data-img="./images/dessert-3.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dessert 4: Chocolate Hazelnut Tart -->
+            <article class="product-card" data-category="dessert" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/dessert-4.jpg" alt="Chocolate Hazelnut Tart" class="product-img" loading="lazy">
+                <button class="wishlist-btn" aria-label="Save Chocolate Hazelnut Tart to favorites" data-id="d-4">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">Chocolate Tart</h3>
+                <p class="product-desc">Crisp sablé shell brimming with 70% dark Belgian ganache and topped with toasted
+                  whole hazelnuts.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 240</span>
+                  <button class="btn btn-order" data-id="d-4" data-name="Chocolate Tart" data-price="240"
+                    data-img="./images/dessert-4.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dessert 5: Cinnamon Swirl Roll -->
+            <article class="product-card" data-category="dessert" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/dessert-5.jpg" alt="Cinnamon swirl roll with cream glaze" class="product-img"
+                  loading="lazy">
+                <button class="wishlist-btn" aria-label="Save Cinnamon Swirl Roll to favorites" data-id="d-5">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">Cinnamon Roll</h3>
+                <p class="product-desc">Pillowy brioche dough twisted with fragrant Ceylon cinnamon butter and frosted
+                  with cream glaze.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 180</span>
+                  <button class="btn btn-order" data-id="d-5" data-name="Cinnamon Roll" data-price="180"
+                    data-img="./images/dessert-5.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Dessert 6: Wild Berry Tart -->
+            <article class="product-card" data-category="dessert" role="listitem">
+              <div class="product-img-box">
+                <img src="./images/dessert-6.jpg" alt="Wild Berry Galette" class="product-img" loading="lazy">
+                <button class="wishlist-btn" aria-label="Save Wild Berry Galette to favorites" data-id="d-6">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                      d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z">
+                    </path>
+                  </svg>
+                </button>
+              </div>
+              <div class="product-info">
+                <h3 class="product-name">Wild Berry Galette</h3>
+                <p class="product-desc">Free-form butter crust stuffed with fresh mountain blackberries, blueberries,
+                  and fragrant lemon zest.</p>
+                <div class="product-bottom-row">
+                  <span class="product-price">Rs. 220</span>
+                  <button class="btn btn-order" data-id="d-6" data-name="Wild Berry Galette" data-price="220"
+                    data-img="./images/dessert-6.jpg" type="button">Order Now</button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── 06 / CHECK OUT OUR BEST COFFEE BEANS BANNER ─── -->
+    <section class="beans-banner-section" id="beans-promo" aria-label="Coffee Beans Special Offer">
+      <div class="beans-banner-container scroll-reveal">
+
+        <div class="beans-banner-visual">
+          <img src="./images/beans-banner.jpg" alt="Roasted coffee beans held over a bag"
+            class="beans-banner-img">
+        </div>
+
+        <div class="beans-banner-content">
+          <h2 class="beans-banner-title">
+            Check Out Our Best<br>
+            Coffee Beans
+          </h2>
+          <button class="btn btn-pill-dark" id="explore-beans-btn" type="button">
+            Explore Our Products &rarr;
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── 07 / TESTIMONIALS: OUR HAPPY CUSTOMERS ─── -->
+    <section class="testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="section-container text-center">
+
+        <div class="testimonials-header scroll-reveal">
+          <span class="testimonials-kicker">Come and Join</span>
+          <h2 class="testimonials-heading" id="testimonials-title">OUR HAPPY CUSTOMERS</h2>
+        </div>
+
+        <div class="testimonials-grid reveal-stagger" role="list">
+
+          <!-- Testimonial 1 -->
+          <article class="testimonial-card" role="listitem">
+            <div class="testimonial-author">
+              <span class="author-avatar monogram" aria-hidden="true">JS</span>
+              <div class="author-info">
+                <strong class="author-name">James Smith</strong>
+                <span class="author-role">Entrepreneur</span>
+              </div>
+            </div>
+            <div class="testimonial-stars" aria-label="5 stars rating">★★★★★</div>
+            <p class="testimonial-quote">
+              "Coffea provides the most balanced Lungo I have ever tasted. The warm atmosphere and courteous baristas
+              make every morning productive and enjoyable."
+            </p>
+          </article>
+
+          <!-- Testimonial 2 -->
+          <article class="testimonial-card" role="listitem">
+            <div class="testimonial-author">
+              <span class="author-avatar monogram" aria-hidden="true">ER</span>
+              <div class="author-info">
+                <strong class="author-name">Elena Rostova</strong>
+                <span class="author-role">Food Critic</span>
+              </div>
+            </div>
+            <div class="testimonial-stars" aria-label="5 stars rating">★★★★★</div>
+            <p class="testimonial-quote">
+              "An extraordinary standard of coffee roasting in the city. The flat white is smooth down to the last drop,
+              and the croissants are flaky perfection."
+            </p>
+          </article>
+
+          <!-- Testimonial 3 -->
+          <article class="testimonial-card" role="listitem">
+            <div class="testimonial-author">
+              <span class="author-avatar monogram" aria-hidden="true">MV</span>
+              <div class="author-info">
+                <strong class="author-name">Marcus Vance</strong>
+                <span class="author-role">Architect</span>
+              </div>
+            </div>
+            <div class="testimonial-stars" aria-label="5 stars rating">★★★★★</div>
+            <p class="testimonial-quote">
+              "My daily morning sanctuary. Their nitro cold brew has an unbelievable stout-like crema and natural
+              sweetness without adding any sugar."
+            </p>
+          </article>
+
+        </div>
+
+        <!-- Pagination Dots -->
+        <div class="testimonials-dots" aria-hidden="true">
+          <span class="dot dot--active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── 08 / NEWSLETTER: JOIN IN AND GET 15% OFF ─── -->
+    <section class="newsletter-section" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="newsletter-container scroll-reveal">
+
+        <h2 class="newsletter-title" id="newsletter-title">Join in and get 15% off!</h2>
+        <p class="newsletter-subtitle">Subscribe to our newsletter to receive your exclusive 15% discount code.</p>
+
+        <form class="newsletter-form-pill" id="newsletter-form" novalidate>
+          <div class="input-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            <input type="email" id="newsletter-email" class="newsletter-input" value="guest@example.com" readonly aria-label="Fictional newsletter address" placeholder="Demo address"
+              required autocomplete="email">
+          </div>
+          <button type="submit" class="btn btn-pill-dark btn-subscribe">Subscribe</button>
+        </form>
+
+        <p class="newsletter-feedback" id="newsletter-feedback" aria-live="polite"></p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── 09 / FOOTER ─── -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-container">
+
+      <div class="footer-main-row scroll-reveal">
+
+        <div class="footer-col footer-col--brand">
+          <a href="#hero" class="brand-logo brand-logo--footer">coffea</a>
+          <p class="footer-brand-desc">
+            Pouring passion into every cup. Discover our sustainable origin roasting and artisanal pastry craft.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-heading">PRIVACY</span>
+          <ul class="footer-links">
+            <li><a href="#">Terms of use</a></li>
+            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">Cookies</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-heading">SERVICES</span>
+          <ul class="footer-links">
+            <li><a href="#special-coffee">Shop</a></li>
+            <li><a href="#special-coffee">Order ahead</a></li>
+            <li><a href="#special-dessert">Menu</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-heading">ABOUT US</span>
+          <ul class="footer-links">
+            <li><a href="#">Find a location</a></li>
+            <li><a href="#testimonials">About us</a></li>
+            <li><a href="#">Our story</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-heading">INFORMATION</span>
+          <ul class="footer-links">
+            <li><a href="#">Plans &amp; pricing</a></li>
+            <li><a href="#">Sell your products</a></li>
+            <li><a href="#">Jobs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="footer-heading">SOCIAL MEDIA</span>
+          <div class="social-icons-row">
+            <a href="#" aria-label="X / Twitter" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="Instagram" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="#" aria-label="Facebook" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
+            <a href="#" aria-label="LinkedIn" class="social-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom-row">
+        <p class="footer-copyright">&copy; 2026 Coffea Coffee Shop. All rights reserved.</p>
+        <p class="footer-credit">Inspired by the Coffea Figma Template (Community)</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ─── 10 / FLOATING SCROLL TO TOP BUTTON ─── -->
+  <button class="scroll-to-top-btn" id="scroll-to-top-btn" aria-label="Scroll back to top of page" type="button">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+      stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- ─── 11 / MODALS & SLIDE-OUT DRAWERS ─── -->
+
+  <!-- Order / Cart Slide-Out Drawer -->
+  <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-heading" aria-hidden="true">
+    <div class="cart-drawer-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer-content">
+      <div class="cart-header">
+        <h3 id="cart-heading" class="cart-title">Your Order</h3>
+        <button class="close-drawer-btn" id="close-cart-btn" aria-label="Close order drawer">&times;</button>
+      </div>
+
+      <div class="cart-items-list" id="cart-items-list">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span class="cart-subtotal" id="cart-subtotal">Rs. 0</span>
+        </div>
+        <button class="btn btn-pill-dark btn-checkout" id="checkout-btn" type="button">Preview Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Live Search Dialog Modal -->
+  <dialog class="modal-dialog" id="search-modal" aria-labelledby="search-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="search-modal-title" class="modal-title">Search Coffea Menu</h3>
+        <button class="close-modal-btn" id="close-search-btn" aria-label="Close search">&times;</button>
+      </div>
+      <div class="search-input-wrap">
+        <input type="text" id="live-search-input" class="search-input" placeholder="Search coffee, dessert, beans..."
+          autofocus>
+      </div>
+      <div class="search-results-list" id="search-results-list">
+        <p class="search-hint">Type above to quickly find your favorite roast or bakery item.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Login Modal -->
+  <dialog class="modal-dialog" id="login-modal" aria-labelledby="login-modal-title">
+    <div class="modal-card modal-card--login">
+      <div class="modal-header">
+        <h3 id="login-modal-title" class="modal-title">Welcome to Coffea</h3>
+        <button class="close-modal-btn" id="close-login-btn" aria-label="Close login dialog">&times;</button>
+      </div>
+      <form class="login-form" id="login-form">
+        <p>This portfolio preview does not create accounts or collect account credentials. Use the sample guest account to explore.</p>
+        <button type="submit" class="btn btn-pill-dark btn-full">Continue as demo guest</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
+  <script nomodule crossorigin id="vite-legacy-polyfill" src="./assets/js/polyfills-legacy-DTtw9l6v.js"></script>
+  <script nomodule crossorigin id="vite-legacy-entry" data-src="./assets/js/index-legacy-C9lXbEOp.js">System.import(document.getElementById('vite-legacy-entry').getAttribute('data-src'))</script>
+</body>
+
+</html>

@@ -1,0 +1,60 @@
+Coffea — demonstration café. Reviews and profile initials are fictional.
+Photography used under the Unsplash License https://unsplash.com/license
+Original photo pages and asset IDs, by filename in demos/coffea/images.
+The hero photograph is also used for the portfolio card and generated frames.
+
+hero.jpg — Latte art in a cup on a wooden table
+https://unsplash.com/photos/latte-art-in-a-cup-on-a-wooden-table-HTRc20QonIM
+https://images.unsplash.com/photo-1764840210479-35fd1841c5b8
+
+coffee-1.jpg — black espresso coffee cup on saucer
+https://unsplash.com/photos/black-espresso-coffee-cup-on-saucer-YE5SgoHNByY
+https://images.unsplash.com/photo-1572829584270-b5fd91a5d1d2
+
+coffee-2.jpg — Iced coffee with cream and caramel on a wooden coaster
+https://unsplash.com/photos/iced-coffee-with-cream-and-caramel-on-a-wooden-coaster-EdDf35V696k
+https://images.unsplash.com/photo-1779425082269-48ebb43db86a
+
+coffee-3.jpg — cappuccino
+https://unsplash.com/photos/cappuccino-5aYhea3o8gw
+https://images.unsplash.com/photo-1575448458313-dca1a583bc34
+
+coffee-4.jpg — white ceramic cup with latte cafe art on desk
+https://unsplash.com/photos/white-ceramic-cup-with-latte-cafe-art-on-desk-JpQGEArmG0I
+https://images.unsplash.com/photo-1534778101976-62847782c213
+
+coffee-5.jpg — iced cold drinks in drinking glass
+https://unsplash.com/photos/iced-cold-drinks-in-drinking-glass-0iYgMT7lH7E
+https://images.unsplash.com/photo-1562878424-0da674456d33
+
+coffee-6.jpg — A cup of black coffee on a white saucer against a white background
+https://unsplash.com/photos/coffee-cup-on-white-saucer-T0PN9E9UcVI
+https://images.unsplash.com/photo-1789683951663-8f495e6ffbca
+
+dessert-1.jpg — Several golden croissants on a decorative plate
+https://unsplash.com/photos/several-golden-croissants-on-a-decorative-plate-WdkJHTy-2dw
+https://images.unsplash.com/photo-1777627828662-744f64367c13
+
+dessert-2.jpg — A slice of tiramisu with whipped cream
+https://unsplash.com/photos/a-slice-of-tiramisu-with-whipped-cream-yUC6urFGDwQ
+https://images.unsplash.com/photo-1778008402773-f27c96136020
+
+dessert-3.jpg — a piece of cake on a plate next to a knife
+https://unsplash.com/photos/a-piece-of-cake-on-a-plate-next-to-a-knife-e9z-JEG6BDo
+https://images.unsplash.com/photo-1716579870046-878e4d3f7c28
+
+dessert-4.jpg — A chocolate tart topped with berries and a flower on a decorative white plate
+https://unsplash.com/photos/chocolate-tart-on-decorative-plate-0ZMvE3oLvJI
+https://images.unsplash.com/photo-1793735559480-db19c5bec24c
+
+dessert-5.jpg — A torn cinnamon roll with white icing and red berry jam on a plate
+https://unsplash.com/photos/cinnamon-roll-with-icing-and-berry-jam-KVG_QONB84w
+https://images.unsplash.com/photo-1790082519616-90f8813af92a
+
+dessert-6.jpg — Berry tart with red glaze and mint leaves
+https://unsplash.com/photos/berry-tart-with-red-glaze-and-mint-leaves-sE8YNvc-xlU
+https://images.unsplash.com/photo-1771556621626-353ce8ecb5e9
+
+beans-banner.jpg — Hand holding roasted coffee beans over a bag
+https://unsplash.com/photos/hand-holding-roasted-coffee-beans-over-a-bag-u_lw0smmB_s
+https://images.unsplash.com/photo-1774801935515-4e97e99c3c6a

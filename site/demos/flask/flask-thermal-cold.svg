@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-540 -100 1600 1150" width="1600" height="1150"><rect x="-540" y="-100" width="1600" height="1150" fill="#97bdc9"/><circle cx="330" cy="355" r="470" fill="white" opacity=".18"/><ellipse cx="340" cy="926" rx="245" ry="18" opacity=".17"/><defs>
+<linearGradient id="coat"><stop stop-color="#242f29"/><stop offset=".055" stop-color="#536853"/><stop offset=".20" stop-color="#9aa68b"/><stop offset=".45" stop-color="#728267"/><stop offset=".84" stop-color="#334332"/><stop offset="1" stop-color="#53654c"/></linearGradient>
+<linearGradient id="lid"><stop stop-color="#101113"/><stop offset=".19" stop-color="#494a47"/><stop offset=".48" stop-color="#242524"/><stop offset=".91" stop-color="#080a0a"/><stop offset="1" stop-color="#383b38"/></linearGradient>
+<linearGradient id="steel"><stop stop-color="#282c2b"/><stop offset=".13" stop-color="#e3e2db"/><stop offset=".25" stop-color="#969d9c"/><stop offset=".33" stop-color="white"/><stop offset=".7" stop-color="#646867"/><stop offset=".92" stop-color="#d9d9d6"/><stop offset="1" stop-color="#343534"/></linearGradient>
+<pattern id="ribs" width="7" height="7" patternUnits="userSpaceOnUse"><path stroke="#000" stroke-opacity=".45" stroke-width="3" d="M0 0V7"/></pattern>
+</defs>
+<g transform="translate(12 0)">
+<path d="M123 134Q24 132 36 64Q45 21 148 88" fill="none" stroke="#252825" stroke-width="25"/>
+<rect x="206" y="16" width="152" height="99" rx="24" fill="url(#lid)"/>
+<rect x="116" y="79" width="268" height="120" rx="23" fill="url(#lid)"/>
+<rect x="116" y="100" width="268" height="76" fill="url(#ribs)"/>
+<rect x="121" y="198" width="258" height="42" rx="6" fill="url(#steel)"/>
+<path d="M121 232H379C380 266 431 281 431 342V875Q431 923 385 923H115Q69 923 69 875V342C69 281 120 266 121 232Z" fill="url(#coat)"/>
+<path d="M74 890Q250 902 426 890" stroke="#121810" opacity=".4" fill="none" stroke-width="3"/>
+<text x="250" y="787" text-anchor="middle" fill="#e3e4d6" font-family="sans-serif" font-size="29" letter-spacing="4">MATERIAL</text>
+</g></svg>

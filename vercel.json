@@ -1,0 +1,1 @@
+{"framework":null,"installCommand":"echo Static site","buildCommand":"node verify.mjs","outputDirectory":"site","trailingSlash":true}

@@ -1,0 +1,11 @@
+{
+  "flask": "/demos/flask/",
+  "marvena": "/demos/marvena/",
+  "local-bazar": "/demos/local-bazar/",
+  "coffea": "/demos/coffea/",
+  "biller-in": "/demos/biller-in/",
+  "llm-project": "/demos/llm-project/",
+  "idostem-robotics": "/demos/idostem-robotics/",
+  "melodify": "/demos/melodify/",
+  "nord-studio": "/studio/"
+}

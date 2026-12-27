@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IDOSTEM LABS — Nord Studio Portfolio Preview</title>
+  <meta name="description" content="IDOSTEM Labs educational robotics storefront visual showcase. No live commerce or customer data.">
+  <meta property="og:title" content="IDOSTEM LABS — DIY Robotics Kits & STEM Labs">
+  <meta property="og:description" content="Static portfolio showcase for educational robotics learning.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    /* Nord Studio workshop: home only. The existing shopping, navigation, and lesson flows are unchanged. */
+    body.nord-workshop {
+      --bg-primary:#171c21; --bg-secondary:#1d2429; --bg-card:#222a2f;
+      --text-primary:#f5f3eb; --text-secondary:#b9c1bf;
+      --accent-cyan:#f1b962; --accent-purple:#c8bba1; --accent-pink:#e0ae8d;
+      --gradient-main:#e9b76f; --gradient-glow:none; --gradient-card:#232b31;
+      --glass-bg:#222b30; --glass-border:rgba(239,232,211,.13);
+      --glass-shadow:0 18px 45px rgba(0,0,0,.24); --glow-cyan:none; --glow-purple:none;
+      --radius-lg:12px; --radius-xl:16px;
+    }
+    .nord-workshop .navbar { background:rgba(23,28,33,.96); }
+    .nord-workshop .nav-logo { background:none; -webkit-text-fill-color:var(--text-primary); color:var(--text-primary); letter-spacing:-.045em; }
+    .nord-workshop .nav-logo span { -webkit-text-fill-color:var(--accent-cyan); }
+    .nord-workshop .logo-dot { box-shadow:none; }
+    .nord-workshop .hero { min-height:0; overflow:hidden; background:#171c21; padding-top:clamp(110px,12vw,160px); padding-bottom:clamp(64px,9vw,112px); }
+    .nord-workshop .hero-canvas { opacity:.10; }
+    .nord-workshop .hero-overlay { background:none; }
+    .nord-workshop .hero-content { max-width:none; text-align:left; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); grid-template-rows:auto auto auto 1fr; column-gap:clamp(2rem,5vw,5rem); align-items:start; }
+    .nord-workshop .hero-content > :not(.hero-carousel-wrapper) { grid-column:1; }
+    .nord-workshop .hero-content > .hero-carousel-wrapper { grid-column:2; grid-row:1/5; align-self:center; margin:0; }
+    .nord-workshop .hero-badge { justify-self:start; max-width:100%; background:transparent; border:1px solid var(--glass-border); color:var(--text-secondary); box-shadow:none; font-size:.69rem; letter-spacing:.12em; padding:.6rem .8rem; border-radius:3px; }
+    .nord-workshop .hero-badge .dot { background:#e9b76f; animation:none; }
+    .nord-workshop .hero h1 { margin-top:.4rem; max-width:18ch; font-size:clamp(2.5rem,4.75vw,4.85rem); line-height:.96 !important; letter-spacing:-.06em; font-weight:800; }
+    .nord-workshop .gradient-text, .nord-workshop .hero h1 .gradient-text { color:#e9b76f; background:none; -webkit-text-fill-color:#e9b76f; text-shadow:none; }
+    .nord-workshop .hero p { max-width:48ch; margin:1.4rem 0 1.8rem; line-height:1.65; color:#b9c1bf; }
+    .nord-workshop .hero-buttons { justify-content:flex-start; margin-bottom:0; }
+    .nord-workshop .btn-buy, .nord-workshop .nav-cta { color:#22211d !important; background:#e9b76f; border-color:#e9b76f; box-shadow:none; }
+    .nord-workshop .btn-buy:hover { background:#f4c882; box-shadow:none; }
+    .nord-workshop .btn-secondary { box-shadow:none; background:transparent; border-color:var(--glass-border); }
+    .nord-workshop .hero-carousel-wrapper { border-radius:10px; padding:0; border:1px solid #566267; background:#121a1e; box-shadow:12px 14px 0 #11171b, 12px 14px 0 1px #414b4e; width:100%; max-width:none; margin:2.3rem 0 0; height:clamp(340px,39vw,505px); transform-origin:center 70%; }
+    .nord-workshop .hero-carousel-wrapper:hover { box-shadow:12px 14px 0 #11171b, 12px 14px 0 1px #414b4e; }
+    .nord-workshop .hero-slide { display:flex; flex-direction:column; }
+    .nord-workshop .hero-slide img { flex:1; min-height:0; width:100%; height:auto; object-fit:contain; background:#efeee9; padding:clamp(12px,2vw,30px); }
+    .nord-workshop .hero-carousel-wrapper .slide-caption { position:static; min-height:104px; padding:16px 96px 16px 20px; border-top:1px solid #566267; background:#171c21; }
+    .nord-workshop .hero-carousel-wrapper .slider-dots { bottom:12px; left:auto; right:16px; transform:none; }
+    .nord-workshop .slide-caption h3 { text-shadow:none; line-height:1.18; font-size:clamp(1.1rem,2.1vw,1.8rem); }
+    .nord-workshop .slide-tag { box-shadow:none; }
+    .nord-workshop .section-header { max-width:810px; text-align:left; margin-left:0; }
+    .nord-workshop .section-tag { color:#e9b76f; background:none; border:0; padding:0; box-shadow:none; letter-spacing:.12em; }
+    .nord-workshop .section-header p { margin-left:0; max-width:60ch; }
+    .nord-workshop .section-header h2 { letter-spacing:-.045em; line-height:1.03; }
+    .nord-workshop .product-card, .nord-workshop .products-grid .product-card { background:#222a2f; box-shadow:none; border:1px solid var(--glass-border); }
+    .nord-workshop .product-card::before { display:none; }
+    .nord-workshop .product-card:hover { border-color:#7d827d; box-shadow:0 15px 28px rgba(0,0,0,.17); }
+    .nord-workshop .product-image { background:#1a2023; }
+    .nord-workshop .kit-card-badge { background:#e4d9bd !important; color:#242a2b !important; box-shadow:none; }
+    .nord-workshop .slide-tag { background:#2a3438; color:#e9b76f; border:1px solid #576165; border-radius:3px; }
+    .nord-workshop #why-parents .glass-card { background:#232b31; box-shadow:none; border:1px solid var(--glass-border); }
+    .nord-workshop #why-parents .card-glow { display:none; }
+    .nord-workshop #why-parents .feature-icon { background:#303a40; }
+    .nord-workshop #showcase .glass-card { box-shadow:none; }
+    .nord-workshop .cta-section { background:#252b2c; }
+    .nord-workshop .nord-progress { display:none; }
+    @supports (animation-timeline:scroll()) {
+      @media(prefers-reduced-motion:no-preference) {
+        .nord-workshop .nord-progress { display:block; pointer-events:none; height:2px; position:fixed; top:0; left:0; width:100%; z-index:1100; transform-origin:left; background:#e9b76f; animation:nord-scroll-progress linear both; animation-timeline:scroll(root block); }
+        @keyframes nord-scroll-progress { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+        .nord-workshop .hero-carousel-wrapper.revealed { animation:nord-workshop-depth linear both; animation-timeline:view(); animation-range:exit 0% exit 100%; }
+        @keyframes nord-workshop-depth { from { transform:perspective(1200px) rotateX(0deg) translateY(0); } to { transform:perspective(1200px) rotateX(6deg) translateY(12px); } }
+      }
+    }
+    @media(max-width:900px) {
+      .nord-workshop .hero-content { display:block; }
+      .nord-workshop .hero-content > .hero-carousel-wrapper { margin-top:1.75rem; }
+      .nord-workshop .hero { padding-top:104px; }
+      .nord-workshop .hero h1 { font-size:clamp(2.5rem,9vw,4rem); }
+      .nord-workshop .hero-buttons { gap:.6rem; }
+      .nord-workshop .hero-carousel-wrapper { height:clamp(250px,65vw,450px); margin-top:1.75rem; box-shadow:7px 8px 0 #11171b, 7px 8px 0 1px #414b4e; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .nord-workshop [data-reveal], .nord-workshop [data-reveal].revealed { animation:none !important; opacity:1 !important; transform:none !important; transition:none !important; }
+      .nord-workshop .hero-carousel-wrapper, .nord-workshop .hero-carousel-wrapper:hover { transform:none !important; animation:none !important; }
+    }
+      .nord-workshop .product-image img { object-fit:contain; background:#efeee9; padding:12px; }
+    .nord-workshop .product-info p { color:var(--text-secondary); line-height:1.5; margin:.6rem 0 1rem; }
+    .nord-workshop .product-card[hidden] { display:none!important; }
+    .nord-workshop .dot-indicator { display:inline-block; border:1px solid #9b9b87; padding:0; cursor:pointer; }
+    .nord-workshop dialog::backdrop { background:rgba(10,14,17,.8); }
+    .nord-workshop .btn:focus-visible,.nord-workshop .dot-indicator:focus-visible { outline:2px solid #f1b962; outline-offset:3px; }
+  </style>
+</head>
+<body class="nord-workshop">
+  <div class="nord-progress" aria-hidden="true"></div>
+  <nav class="navbar" id="navbar"><div class="container">
+    <a href="#hero" class="nav-logo"><div class="logo-dot"></div> IDO<span>STEM</span> Labs</a>
+    <ul class="nav-links" id="nav-links">
+      <li><a class="active" href="#hero">Home</a></li>
+      <li><a href="#store-section">Kits</a></li>
+      <li><a href="#learning">Learning</a></li>
+      <li><a class="nav-cta" href="#store-section">Explore kits →</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div></nav>
+  <!-- HERO SECTION WITH EDUCATIONAL PRODUCT CAROUSEL -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="container">
+      <div class="hero-content">
+        
+        <div class="hero-badge" data-reveal="fade-down" data-delay="100">
+          <span class="dot"></span> PORTFOLIO PREVIEW · NO LIVE COMMERCE
+        </div>
+
+        <h1 data-reveal="fade-up" data-delay="200" style="margin-bottom:24px;line-height:1.2;">
+          Building Future Innovators <br><span class="gradient-text">IDOSTEM LABS</span>
+        </h1>
+
+        <p data-reveal="fade-up" data-delay="350">
+          Discover hands-on learning through robotics kits, practical electronics, step-by-step lessons and school STEM labs.
+        </p>
+
+        <div class="hero-buttons" data-reveal="fade-up" data-delay="500">
+          <a href="#store-section" class="btn btn-buy">Explore kits →</a>
+          <a href="#learning" class="btn btn-secondary">Learning approach ↗</a>
+          <a href="#learning" class="btn btn-secondary">Portfolio overview</a>
+        </div>
+
+        <!-- HERO SLIDING CAROUSEL (EXISTING CATALOG PRODUCT IMAGERY) -->
+        <div class="hero-carousel-wrapper glass-card" data-reveal="zoom-in" data-delay="650">
+          
+          <div class="hero-carousel" id="hero-slider">
+            
+            <div class="hero-slide active">
+              <img src="assets/images/prod_robocar_4wd.png" alt="Educational four-wheel robotics kit" fetchpriority="high">
+              <div class="slide-caption">
+                <span class="slide-tag">ROBOTICS / 01</span>
+                <h3>Build, test, and make it move</h3>
+              </div>
+            </div>
+            <div class="hero-slide">
+              <img src="assets/images/prod_arduino_uno.png" alt="Arduino starter kit components">
+              <div class="slide-caption">
+                <span class="slide-tag">ELECTRONICS / 02</span>
+                <h3>Explore the fundamentals</h3>
+              </div>
+            </div>
+            <div class="hero-slide">
+              <img src="assets/images/prod_arm_4dof.png" alt="Educational robotic arm kit">
+              <div class="slide-caption">
+                <span class="slide-tag">MECHANICS / 03</span>
+                <h3>Make ideas move</h3>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- SLIDER ARROWS & DOTS -->
+          <button class="slider-btn prev-btn" id="slider-prev" aria-label="Previous Slide">❮</button>
+          <button class="slider-btn next-btn" id="slider-next" aria-label="Next Slide">❯</button>
+
+          <div class="slider-dots" id="slider-dots">
+            <button type="button" class="dot-indicator active" data-slide="0" aria-label="Slide 1"></button>
+            <button type="button" class="dot-indicator" data-slide="1" aria-label="Slide 2"></button>
+            <button type="button" class="dot-indicator" data-slide="2" aria-label="Slide 3"></button>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<section id="store-section" style="background:var(--bg-secondary);border-top:1px solid var(--glass-border);">
+  <div class="container">
+    <div class="section-header" data-reveal="fade-up"><span class="section-tag">SELECTED EDUCATIONAL KITS</span><h2>Choose what to <span class="gradient-text">explore.</span></h2><p>Browse the visual catalog. This static portfolio showcase does not accept orders or collect information.</p></div>
+    <div class="kit-filter-tabs" aria-label="Filter showcase"><button class="age-pill active" data-filter="all" type="button">All kits</button><button class="age-pill" data-filter="electronics" type="button">Electronics</button><button class="age-pill" data-filter="robotics" type="button">Robotics</button></div>
+    <div class="products-grid"><article class="product-card" data-category="electronics" data-reveal="fade-up">
+  <span class="kit-card-badge">ELECTRONICS</span>
+  <div class="product-image"><img src="assets/images/prod_arduino_uno.png" alt="Starter electronics kit" loading="lazy"></div>
+  <div class="product-info"><div><h3>Starter electronics kit</h3><p>An introduction to practical electronics and hands-on STEM learning.</p></div><button type="button" class="btn btn-secondary preview-detail" data-title="Starter electronics kit" data-summary="An introduction to practical electronics and hands-on STEM learning.">View showcase →</button></div>
+</article>
+<article class="product-card" data-category="robotics" data-reveal="fade-up">
+  <span class="kit-card-badge">ROBOTICS</span>
+  <div class="product-image"><img src="assets/images/prod_robocar_4wd.png" alt="Four-wheel robotics kit" loading="lazy"></div>
+  <div class="product-info"><div><h3>Four-wheel robotics kit</h3><p>An educational robotics model for classroom experimentation and creative projects.</p></div><button type="button" class="btn btn-secondary preview-detail" data-title="Four-wheel robotics kit" data-summary="An educational robotics model for classroom experimentation and creative projects.">View showcase →</button></div>
+</article>
+<article class="product-card" data-category="robotics" data-reveal="fade-up">
+  <span class="kit-card-badge">MECHANICS</span>
+  <div class="product-image"><img src="assets/images/prod_arm_4dof.png" alt="Robotic arm kit" loading="lazy"></div>
+  <div class="product-info"><div><h3>Robotic arm kit</h3><p>A learning-focused model that introduces mechanical design concepts.</p></div><button type="button" class="btn btn-secondary preview-detail" data-title="Robotic arm kit" data-summary="A learning-focused model that introduces mechanical design concepts.">View showcase →</button></div>
+</article></div>
+  </div>
+</section>
+<section id="learning"><div class="container">
+  <div class="section-header" data-reveal="fade-up"><span class="section-tag">LEARNING APPROACH</span><h2>Curiosity, <span class="gradient-text">made practical.</span></h2><p>Understand the idea, explore the materials and discover hands-on learning in a thoughtful, student-friendly experience.</p></div>
+  <div class="features-grid">
+    <article class="glass-card" data-reveal="fade-up"><div class="feature-icon" aria-hidden="true">01</div><h3>Discover</h3><p>Explore categories with a clear, accessible browsing experience.</p></article>
+    <article class="glass-card" data-reveal="fade-up"><div class="feature-icon" aria-hidden="true">02</div><h3>Compare</h3><p>Understand the educational purpose of different showcase products.</p></article>
+    <article class="glass-card" data-reveal="fade-up"><div class="feature-icon" aria-hidden="true">03</div><h3>Learn</h3><p>A calm, organized presentation designed around practical curiosity.</p></article>
+  </div>
+</div></section>
+<section class="cta-section"><div class="container"><h2>Learning by <span class="gradient-text">doing.</span></h2><p>This front-end portfolio demonstration is intentionally static. Checkout, account, and customer-data flows are not connected.</p><a href="#store-section" class="btn btn-buy">Explore catalog →</a></div></section>
+<footer class="footer"><div class="container"><p>IDOSTEM Labs · Nord Studio visual showcase</p><p style="color:var(--text-secondary);font-size:.85rem;margin-top:8px">Portfolio preview only. No live commerce or personal-data collection.</p></div></footer>
+<dialog id="preview-dialog" aria-labelledby="preview-title" style="background:#222a2f;color:#f5f3eb;border:1px solid #64716f;border-radius:12px;margin:auto;max-width:min(90vw,470px);padding:28px;">
+  <h2 id="preview-title" style="font-size:1.8rem;margin-bottom:12px"></h2><p id="preview-description" style="color:#b9c1bf"></p>
+  <p style="font-size:.8rem;color:#e9b76f;margin-top:24px;">Visual demo · No orders or submissions</p>
+  <button class="btn btn-buy" id="preview-close" type="button" style="margin-top:20px;">Close</button>
+</dialog>
+<script src="js/preview.js"></script>
+</body></html>
