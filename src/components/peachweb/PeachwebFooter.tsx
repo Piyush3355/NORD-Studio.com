@@ -1,11 +1,10 @@
 import NordLogo from '../NordLogo'
 
 interface PeachwebFooterProps {
-  onGetStarted: () => void
   onNavigateToSection: (sectionId: string) => void
 }
 
-export default function PeachwebFooter({ onGetStarted, onNavigateToSection }: PeachwebFooterProps) {
+export default function PeachwebFooter({ onNavigateToSection }: PeachwebFooterProps) {
   return (
     <footer
       id="contact"
@@ -52,8 +51,8 @@ export default function PeachwebFooter({ onGetStarted, onNavigateToSection }: Pe
         </h2>
 
         <div>
-          <button
-            onClick={onGetStarted}
+          <a
+            href="mailto:hello.nordstudios@gmail.com?subject=Project%20inquiry%20for%20Nord%20Studio"
             style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -66,6 +65,7 @@ export default function PeachwebFooter({ onGetStarted, onNavigateToSection }: Pe
               fontSize: '1rem',
               fontFamily: "'DM Sans', sans-serif",
               fontWeight: 600,
+              textDecoration: 'none',
               cursor: 'pointer',
               transition: 'all 0.25s ease',
               boxShadow: '0 8px 32px rgba(255, 255, 255, 0.25)',
@@ -79,7 +79,7 @@ export default function PeachwebFooter({ onGetStarted, onNavigateToSection }: Pe
               e.currentTarget.style.boxShadow = '0 8px 32px rgba(255, 255, 255, 0.25)'
             }}
           >
-            <span>Get Started</span>
+            <span>Email Nord Studio</span>
             <span
               style={{
                 display: 'flex',
@@ -95,7 +95,7 @@ export default function PeachwebFooter({ onGetStarted, onNavigateToSection }: Pe
             >
               →
             </span>
-          </button>
+          </a>
         </div>
       </div>
 
@@ -209,28 +209,10 @@ export default function PeachwebFooter({ onGetStarted, onNavigateToSection }: Pe
                 marginBottom: 18,
               }}
             >
-              Socials
+              Contact
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-              {['X', 'Instagram', 'LinkedIn'].map((social) => (
-                <a
-                  key={social}
-                  href={`https://${social.toLowerCase()}.com`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    color: 'rgba(255, 255, 255, 0.75)',
-                    fontFamily: "'DM Sans', sans-serif",
-                    fontSize: '0.95rem',
-                    textDecoration: 'none',
-                    transition: 'color 0.2s ease',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = '#ffffff')}
-                  onMouseLeave={(e) => (e.currentTarget.style.color = 'rgba(255, 255, 255, 0.75)')}
-                >
-                  {social}
-                </a>
-              ))}
+              <a href="mailto:hello.nordstudios@gmail.com" style={{ color: '#d3d0c8', fontSize: '.95rem', textDecoration: 'underline', textUnderlineOffset: 3 }}>Business enquiries</a>
             </div>
           </div>
         </div>
@@ -250,7 +232,7 @@ export default function PeachwebFooter({ onGetStarted, onNavigateToSection }: Pe
             color: 'rgba(255, 255, 255, 0.45)',
           }}
         >
-          <div>© 2026 Nord Studios Inc. All rights reserved.</div>
+          <div>© 2026 Nord Studio. All rights reserved.</div>
           <div>hello.nordstudios@gmail.com</div>
         </div>
       </div>

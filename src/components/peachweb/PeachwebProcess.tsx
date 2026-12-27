@@ -1,5 +1,4 @@
-import { useState, Suspense } from 'react'
-import ProcessWaveCanvas from './ProcessWaveCanvas'
+import { useState } from 'react'
 
 const STEPS = [
   {
@@ -9,12 +8,12 @@ const STEPS = [
   },
   {
     title: 'Design & Development',
-    desc: 'Our team crafts a unique design and develops the functionality, including 3D elements.',
+    desc: 'We craft a bespoke design and develop the functionality, including 3D elements where appropriate.',
     icon: '/peachweb/icons/asterisk.svg',
   },
   {
     title: 'Testing & Refinement',
-    desc: 'Thorough testing to ensure flawless performance and fine-tuning based on your feedback.',
+    desc: 'Functional and responsive testing and fine-tuning based on your feedback.',
     icon: '/peachweb/icons/asterisk.svg',
   },
   {
@@ -41,10 +40,7 @@ export default function PeachwebProcess() {
         alignItems: 'center',
       }}
     >
-      {/* 3D Wave Canvas Backdrop */}
-      <Suspense fallback={null}>
-        <ProcessWaveCanvas />
-      </Suspense>
+      {/* The original scroll-driven sculpture remains in the site backdrop. */}
 
       <div style={{ maxWidth: 1200, width: '100%', margin: '0 auto', position: 'relative', zIndex: 1 }}>
         <div

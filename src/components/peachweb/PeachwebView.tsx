@@ -1,4 +1,5 @@
-import { useState, Suspense } from 'react'
+import { useState, Suspense, Component, useEffect } from 'react'
+import type { ReactNode } from 'react'
 import PeachwebPreloader from './PeachwebPreloader'
 import PeachwebNavbar from './PeachwebNavbar'
 import PeachwebHero from './PeachwebHero'
@@ -12,21 +13,38 @@ import PeachwebTestimonials from './PeachwebTestimonials'
 import PeachwebFooter from './PeachwebFooter'
 import TwisterHeroCanvas from './TwisterHeroCanvas'
 
+function StudioBackdrop() {
+  return <div aria-hidden="true" style={{ position:'absolute', inset:0, background:'#191916', display:'grid', placeItems:'center' }}><img src="/brand/nord-logo-icon.svg" alt="" style={{ width:'clamp(180px, 32vw, 400px)', opacity:.10, filter:'grayscale(1)' }}/></div>
+}
+
+class StudioCanvasBoundary extends Component<{children:ReactNode},{failed:boolean}> {
+  state = {failed:false}
+  static getDerivedStateFromError() { return {failed:true} }
+  render() { return this.state.failed ? <StudioBackdrop/> : this.props.children }
+}
+
 interface PeachwebViewProps {
   onNavigateToShowroom?: () => void
 }
 
 export default function PeachwebView({ onNavigateToShowroom }: PeachwebViewProps) {
   const [loaded, setLoaded] = useState(false)
+  const [reduceMotion, setReduceMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReduceMotion(media.matches)
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
 
   const scrollToSection = (id: string) => {
     if (id === 'top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' })
       return
     }
     const el = document.getElementById(id)
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      el.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' })
     }
   }
 
@@ -41,7 +59,7 @@ export default function PeachwebView({ onNavigateToShowroom }: PeachwebViewProps
         overflowX: 'hidden',
       }}
     >
-      {!loaded && <PeachwebPreloader onLoaded={() => setLoaded(true)} />}
+      {!loaded && !reduceMotion && <PeachwebPreloader onLoaded={() => setLoaded(true)} />}
 
       {/* ── Fixed 3D Twister Scene with Studio Grey Gradient ── */}
       <div
@@ -52,9 +70,9 @@ export default function PeachwebView({ onNavigateToShowroom }: PeachwebViewProps
           pointerEvents: 'none',
         }}
       >
-        <Suspense fallback={null}>
-          <TwisterHeroCanvas />
-        </Suspense>
+        {reduceMotion ? <StudioBackdrop/> : <StudioCanvasBoundary>
+          <Suspense fallback={<StudioBackdrop/>}><TwisterHeroCanvas /></Suspense>
+        </StudioCanvasBoundary>}
       </div>
 
       <PeachwebNavbar
@@ -72,7 +90,7 @@ export default function PeachwebView({ onNavigateToShowroom }: PeachwebViewProps
 
         <PeachwebServices onGetStarted={() => scrollToSection('contact')} />
 
-        <PeachwebCaseStudies onGetStarted={() => scrollToSection('contact')} />
+        <PeachwebCaseStudies onGetStarted={() => scrollToSection('contact')} onNavigateToShowroom={onNavigateToShowroom} />
 
         <PeachwebApproach />
 
@@ -85,7 +103,6 @@ export default function PeachwebView({ onNavigateToShowroom }: PeachwebViewProps
         {/* Team section removed per user request: solo founder */}
 
         <PeachwebFooter
-          onGetStarted={() => scrollToSection('contact')}
           onNavigateToSection={scrollToSection}
         />
       </main>

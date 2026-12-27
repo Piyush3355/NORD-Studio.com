@@ -3,12 +3,12 @@ interface PeachwebStatsProps {
 }
 
 const STATS = [
-  { val: '5', label: 'Projects Concluded' },
-  { val: '4 weeks', label: 'Average Project Time' },
-  { val: '- 40%', label: 'Marketing Cost' },
-  { val: 'x 5', label: 'Engagement Boost' },
-  { val: '6', label: 'Happy clients' },
-  { val: '2 years', label: 'Experience' },
+  { val: '07', label: 'Selected projects' },
+  { val: '3D', label: 'Interactive product design' },
+  { val: 'Web', label: 'Responsive experiences' },
+  { val: 'Motion', label: 'Scroll-based storytelling' },
+  { val: 'SaaS', label: 'Business tools' },
+  { val: 'QA', label: 'Testing-minded delivery' },
 ]
 
 export default function PeachwebStats({ onGetStarted }: PeachwebStatsProps) {
@@ -45,7 +45,7 @@ export default function PeachwebStats({ onGetStarted }: PeachwebStatsProps) {
                 marginBottom: 16,
               }}
             >
-              KEY STATS
+              CAPABILITIES
             </div>
 
             <h2
@@ -59,7 +59,7 @@ export default function PeachwebStats({ onGetStarted }: PeachwebStatsProps) {
                 margin: '0 0 16px 0',
               }}
             >
-              We drive real business results for your project.
+              Built around your business.
             </h2>
 
             <p
@@ -71,7 +71,7 @@ export default function PeachwebStats({ onGetStarted }: PeachwebStatsProps) {
                 margin: '0 0 28px 0',
               }}
             >
-              We help businesses leverage cutting-edge 3D web technology for a competitive edge.
+              We choose technology around the job it needs to do, with responsive design, careful interaction and a thoughtful handoff.
             </p>
 
             <div>

@@ -73,7 +73,6 @@ export default function PeachwebNavbar({ onNavigateToSection, onNavigateToShowro
         {/* Center Nav Links (Desktop) */}
         <div
           style={{
-            display: 'flex',
             alignItems: 'center',
             gap: 'clamp(14px, 2.5vw, 28px)',
           }}
@@ -112,7 +111,7 @@ export default function PeachwebNavbar({ onNavigateToSection, onNavigateToShowro
               style={{
                 background: 'rgba(255, 255, 255, 0.08)',
                 border: '1px solid rgba(255, 255, 255, 0.15)',
-                color: '#38bdf8',
+                color: '#d3c5ae',
                 fontSize: '0.75rem',
                 fontFamily: "'JetBrains Mono', monospace",
                 fontWeight: 600,
@@ -123,8 +122,8 @@ export default function PeachwebNavbar({ onNavigateToSection, onNavigateToShowro
                 transition: 'all 0.2s ease',
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.background = 'rgba(56, 189, 248, 0.15)'
-                e.currentTarget.style.borderColor = '#38bdf8'
+                e.currentTarget.style.background = 'rgba(185, 168, 140, 0.15)'
+                e.currentTarget.style.borderColor = '#b1a58d'
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.background = 'rgba(255, 255, 255, 0.08)'
@@ -165,7 +164,7 @@ export default function PeachwebNavbar({ onNavigateToSection, onNavigateToShowro
               e.currentTarget.style.boxShadow = '0 2px 10px rgba(255, 255, 255, 0.15)'
             }}
           >
-            <span>Get Started</span>
+            <span className="hidden sm:inline">Get Started</span><span className="sm:hidden">Start</span>
             <span
               style={{
                 display: 'flex',
@@ -188,12 +187,12 @@ export default function PeachwebNavbar({ onNavigateToSection, onNavigateToShowro
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="flex md:hidden"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
             style={{
               background: 'none',
               border: 'none',
               width: 36,
               height: 36,
-              display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
@@ -250,7 +249,6 @@ export default function PeachwebNavbar({ onNavigateToSection, onNavigateToShowro
             WebkitBackdropFilter: 'blur(20px)',
             border: '1px solid rgba(255, 255, 255, 0.12)',
             padding: '20px 24px',
-            display: 'flex',
             flexDirection: 'column',
             gap: 16,
             boxShadow: '0 16px 40px rgba(0, 0, 0, 0.5)',
@@ -290,9 +288,9 @@ export default function PeachwebNavbar({ onNavigateToSection, onNavigateToShowro
                 onNavigateToShowroom()
               }}
               style={{
-                background: 'rgba(56, 189, 248, 0.1)',
-                border: '1px solid rgba(56, 189, 248, 0.3)',
-                color: '#38bdf8',
+                background: 'rgba(185, 168, 140, 0.1)',
+                border: '1px solid rgba(185, 168, 140, 0.3)',
+                color: '#d3c5ae',
                 fontSize: '0.875rem',
                 fontFamily: "'JetBrains Mono', monospace",
                 fontWeight: 600,

@@ -1,8 +1,8 @@
-const CLIENT_LOGOS = [
+const PROJECT_LOGOS = [
   { name: 'IDOSTEM', src: '/peachweb/logos/idostem.svg' },
   { name: 'MELODIFY', src: '/peachweb/logos/melodify.svg' },
   { name: 'BILLER.IN', src: '/peachweb/logos/biller.svg' },
-  { name: 'LLMIN', src: '/peachweb/logos/llmin.svg' },
+  { name: 'LLM Project', src: '/peachweb/logos/llmin.svg' },
 ]
 
 export default function PeachwebStudio() {
@@ -48,7 +48,7 @@ export default function PeachwebStudio() {
           </h2>
         </div>
 
-        {/* Clients Section */}
+        {/* Project references */}
         <div>
           <div
             style={{
@@ -61,7 +61,7 @@ export default function PeachwebStudio() {
               marginBottom: 16,
             }}
           >
-            CLIENTS
+            SELECTED PROJECTS
           </div>
           <h3
             style={{
@@ -74,7 +74,7 @@ export default function PeachwebStudio() {
               marginBottom: 36,
             }}
           >
-            Trusted by
+            Projects explored
           </h3>
 
           {/* 8-Card Grid */}
@@ -85,7 +85,7 @@ export default function PeachwebStudio() {
               gap: 16,
             }}
           >
-            {CLIENT_LOGOS.map((client, idx) => (
+            {PROJECT_LOGOS.map((client, idx) => (
               <div
                 key={idx}
                 style={{

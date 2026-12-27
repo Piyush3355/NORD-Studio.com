@@ -1,209 +1,165 @@
+import { useRef, useState, useEffect } from 'react'
+import type { CSSProperties, PointerEvent } from 'react'
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
+import './case-studies.css'
+
 interface PeachwebCaseStudiesProps {
   onGetStarted: () => void
+  onNavigateToShowroom?: () => void
 }
 
-const CASES = [
-  {
-    tag: 'LOCAL CAFE',
-    description: 'A charming local cafe with a new, engaging 3D web presence that boosted customer visits.',
-    image: '/peachweb/images/case-cafe.png',
-  },
-  {
-    tag: 'ART GALLERY',
-    description: 'An immersive 3D virtual gallery experience, attracting art lovers from around the globe.',
-    image: '/peachweb/images/case-gallery.png',
-  },
-  {
-    tag: 'REAL ESTATE',
-    description: 'Interactive 3D property tours for a real estate agency, enhancing client engagement.',
-    image: '/peachweb/images/case-realestate.png',
-  },
-  {
-    tag: 'FASHION BRAND',
-    description: 'A captivating 3D e-commerce experience that redefined online shopping for a fashion brand.',
-    image: '/peachweb/images/case-fashion.png',
-  },
+interface Project {
+  id: string
+  name: string
+  category: string
+  description: string
+  detail: string
+  highlights: string[]
+  stack: string[]
+  accent: string
+  image?: string
+  imageCaption?: string
+  art?: 'market' | 'studio' | 'invoice' | 'ai' | 'robotics' | 'media'
+  demo?: 'showroom'
+}
+
+const CASES: Project[] = [
+  { id: 'local-bazar', name: 'Local Bazar', category: 'Local commerce', description: 'A warm neighborhood discovery experience for independent shops, makers, and local favorites.', detail: 'A responsive discovery concept designed around the joy of shopping close to home. Its visual storytelling, browsing cues and scroll progression make independent businesses feel approachable.', highlights: ['Neighborhood-focused discovery', 'Responsive business landing page', 'Scroll-linked visual storytelling'], stack: ['HTML', 'CSS', 'JavaScript'], accent: '#b6a07e', image: '/projects/previews/local-bazar.webp', imageCaption: 'Local demo preview' },
+  { id: 'coffea', name: 'Coffea', category: 'Hospitality · 3D storefront', description: 'An immersive coffee shop concept with speciality coffee, bakery and product discovery.', detail: 'A sensory hospitality experience that uses 3D and animation to bring a cafe’s brand and menu to life, with distinct coffee, bakery and shop sections.', highlights: ['Three.js 3D visuals', 'GSAP scroll animation', 'Coffee and bakery storefront'], stack: ['Three.js', 'GSAP', 'Vite'], accent: '#b6a07e', image: '/projects/previews/coffea.webp', imageCaption: 'Local demo preview' },
+  { id: 'nord-studio', name: 'Nord Studio', category: 'Immersive studio website', description: 'Our own interactive website and 3D product showroom — design and engineering in one experience.', detail: 'Explore a sculptural, scroll-choreographed 3D scene and a dedicated product showroom. This is our canvas for testing the intersection of visual storytelling and usable interfaces.', highlights: ['Scroll-driven 3D choreography', 'Interactive product showroom', 'Responsive studio experience'], stack: ['React', 'Three.js', 'Framer Motion'], accent: '#c0bcb0', image: '/projects/previews/nord-studio.webp', imageCaption: 'Original 3D Lab preview', demo: 'showroom' },
+  { id: 'biller-in', name: 'Biller.in', category: 'Fintech · SaaS', description: 'A business invoicing and billing application built with a modern web stack.', detail: 'Invoice management is a practical challenge for businesses. Biller explores a structured workflow for customer information, invoices and financial records. Its backend integrations require configuration for live use.', highlights: ['Invoice management', 'Next.js and Supabase architecture', 'Payment and email integration architecture'], stack: ['Next.js', 'Supabase', 'Tailwind CSS'], accent: '#b6c5a4', image: '/projects/previews/biller.webp', imageCaption: 'Portfolio demo · fictional invoice' },
+  { id: 'llm-project', name: 'LLM Project', category: 'Generative AI · Web application', description: 'A full-stack experiment with a frontend and backend for large language model interactions.', detail: 'A client-server project exploring an interface for language model-powered workflows. Live model functionality depends on a configured backend and appropriate API credentials.', highlights: ['Client-server architecture', 'Language model interaction', 'Web-based user experience'], stack: ['React', 'Vite', 'Node.js'], accent: '#b6babd', art: 'ai' },
+  { id: 'idostem-robotics', name: 'IDOSTEM Robotics', category: 'STEM · Interactive commerce', description: 'An educational robotics storefront and interactive product discovery experience.', detail: 'An educational STEM site with a canvas-based homepage, kit catalogue, learning portal, quotation and community pages. The portfolio focuses on the web experience and educational product presentation.', highlights: ['Canvas-driven product presentation', 'Educational kit catalogue', 'Learning and quotation pages'], stack: ['HTML', 'CSS', 'JavaScript'], accent: '#b1bda1', image: '/projects/previews/idostem.webp', imageCaption: 'Local demo preview' },
+  { id: 'melodify', name: 'Melodify', category: 'Media · Player interface', description: 'A music player interface concept for browsing tracks, managing playlists and controlling playback.', detail: 'A responsive media interface built around browsing, search, playlists and intuitive playback controls. This case study presents the interface; it is not a licensed streaming service or a public music catalogue.', highlights: ['Responsive media interface', 'Track search and playlists', 'Playback control design'], stack: ['React', 'TypeScript', 'Tailwind CSS'], accent: '#c4b4ad', image: '/projects/previews/melodify.webp', imageCaption: 'Local interface demo' },
 ]
 
-export default function PeachwebCaseStudies({ onGetStarted }: PeachwebCaseStudiesProps) {
+function ProjectArtwork({ project }: { project: Project }) {
   return (
-    <section
-      id="work"
-      style={{
-        position: 'relative',
-        width: '100%',
-        padding: 'clamp(80px, 12vh, 140px) clamp(24px, 5vw, 64px)',
-        color: '#ffffff',
-        zIndex: 1,
-      }}
-    >
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        {/* Header */}
-        <div
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 16,
-            maxWidth: 720,
-            marginBottom: 'clamp(44px, 7vh, 60px)',
-          }}
-        >
-          <div
-            style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: '11px',
-              fontWeight: 600,
-              letterSpacing: '0.15em',
-              textTransform: 'uppercase',
-              color: 'rgba(255, 255, 255, 0.5)',
-            }}
-          >
-            OUR WORK
-          </div>
-
-          <h2
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: 'clamp(2.4rem, 4.5vw, 3.8rem)',
-              fontWeight: 700,
-              letterSpacing: '-0.025em',
-              color: '#ffffff',
-              margin: 0,
-            }}
-          >
-            Case Studies.
-          </h2>
-
-          <p
-            style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: '1.05rem',
-              lineHeight: 1.55,
-              color: 'rgba(255, 255, 255, 0.7)',
-              margin: '6px 0 16px 0',
-            }}
-          >
-            From stunning 3D websites to powerful local business platforms, see our projects in action.
-          </p>
-
-          <div>
-            <button
-              onClick={onGetStarted}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 10,
-                padding: '10px 18px 10px 22px',
-                borderRadius: 999,
-                background: '#ffffff',
-                border: 'none',
-                color: '#050505',
-                fontSize: '0.9rem',
-                fontFamily: "'DM Sans', sans-serif",
-                fontWeight: 600,
-                cursor: 'pointer',
-                transition: 'all 0.2s ease',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.transform = 'translateY(-2px)')}
-              onMouseLeave={(e) => (e.currentTarget.style.transform = 'translateY(0)')}
-            >
-              <span>Get Started</span>
-              <span
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: 20,
-                  height: 20,
-                  borderRadius: '50%',
-                  background: '#050505',
-                  color: '#ffffff',
-                  fontSize: '11px',
-                }}
-              >
-                →
-              </span>
-            </button>
-          </div>
-        </div>
-
-        {/* 4 Cards Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: 20,
-          }}
-        >
-          {CASES.map((item, idx) => (
-            <div
-              key={idx}
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 16,
-                cursor: 'pointer',
-                transition: 'transform 0.3s ease',
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.transform = 'translateY(-4px)')}
-              onMouseLeave={(e) => (e.currentTarget.style.transform = 'translateY(0)')}
-            >
-              {/* Image Container with rounded corners */}
-              <div
-                style={{
-                  width: '100%',
-                  aspectRatio: '1 / 1',
-                  borderRadius: 20,
-                  overflow: 'hidden',
-                  background: '#1a1a1a',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
-                }}
-              >
-                <img
-                  src={item.image}
-                  alt={item.tag}
-                  style={{
-                    width: '100%',
-                    height: '100%',
-                    objectFit: 'cover',
-                    transition: 'transform 0.4s ease',
-                  }}
-                  onMouseEnter={(e) => (e.currentTarget.style.transform = 'scale(1.04)')}
-                  onMouseLeave={(e) => (e.currentTarget.style.transform = 'scale(1)')}
-                />
-              </div>
-
-              {/* Tag & Text */}
-              <div>
-                <div
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontSize: '11px',
-                    fontWeight: 600,
-                    letterSpacing: '0.12em',
-                    textTransform: 'uppercase',
-                    color: 'rgba(255, 255, 255, 0.85)',
-                    marginBottom: 6,
-                  }}
-                >
-                  {item.tag}
-                </div>
-                <p
-                  style={{
-                    fontFamily: "'DM Sans', sans-serif",
-                    fontSize: '0.9rem',
-                    lineHeight: 1.45,
-                    color: 'rgba(255, 255, 255, 0.65)',
-                    margin: 0,
-                  }}
-                >
-                  {item.description}
-                </p>
-              </div>
+    <div className={`nord-project-visual nord-visual-${project.art || 'image'}`} aria-hidden="true">
+      {project.image ? <img src={project.image} alt="" loading="lazy" decoding="async" /> :
+        project.art === 'market' ? (
+          <svg className="nord-market-art" viewBox="0 0 500 320" fill="none">
+            <defs>
+              <linearGradient id="market-warm" x1="0" x2="1" y1="0" y2="1"><stop stopColor="#ffdfba"/><stop offset="1" stopColor="#cf786e"/></linearGradient>
+              <linearGradient id="market-wall" x1="0" x2="1"><stop stopColor="#f6c2a6"/><stop offset="1" stopColor="#a55358"/></linearGradient>
+            </defs>
+            <path d="M45 249 246 158l212 97-201 44Z" fill="#532632" opacity=".65"/>
+            <g stroke="#42212c" strokeWidth="2">
+              <path d="M111 108 280 75v151l-169 33Z" fill="url(#market-wall)"/>
+              <path d="M280 75 388 113v150l-108-37Z" fill="#a7565b"/>
+              <path d="M95 90 268 57l39 21-174 35Z" fill="#f8dcb5"/>
+              <path d="m95 90 38 23v30l-38-19Z" fill="#9a4c50"/>
+              <path d="m133 113 174-35v30l-174 35Z" fill="url(#market-warm)"/>
+              {[0,1,2,3,4,5].map(i => <path key={i} d={`M${140+i*26} ${112-i*5.25}v30`} stroke="#a35e61" strokeWidth="8"/>)}
+              <path d="m155 156 81-16v68l-81 16Z" fill="#4d2834"/>
+              <path d="m170 169 51-10v32l-51 10Z" fill="#f3b999"/>
+              <path d="m247 140 23-5v100l-23 4Z" fill="#5b3038"/>
+              <path d="m302 130 64 22v60l-64-22Z" fill="#6e353c"/>
+              <path d="m312 144 44 15v39l-44-15Z" fill="#e7b38d"/>
+            </g>
+            <ellipse cx="87" cy="245" rx="22" ry="10" fill="#d49b73"/><path d="m72 244 4-46h23l5 46" fill="#c27c62"/><path d="M87 216c-5-3-22-20-19-32 13 6 20 13 19 32Zm0-4c-2-22 6-31 21-37 0 19-8 31-21 37Z" fill="#77a883"/>
+            <text x="250" y="42" fontSize="12" textAnchor="middle" fill="#fff3e7" letterSpacing="4" fontFamily="monospace">NEIGHBORHOOD / NO. 01</text>
+          </svg>
+        ) : project.art === 'studio' ? (
+          <div className="nord-studio-art"><span/><span/><span/><img src="/brand/nord-logo-icon.svg" alt="" /></div>
+        ) : (
+          <div className={`nord-editorial-art nord-editorial-${project.art}`}>
+            <div className="nord-art-browser"><div className="nord-art-browser-top"><i/><i/><i/><span>{project.name.toUpperCase()}</span></div>
+              {project.art === 'invoice' ? <div className="nord-art-invoice"><aside><b>B.</b><span>Overview</span><span>Invoices</span><span>Customers</span></aside><div><small>BILLING / OVERVIEW</small><strong>Invoices</strong><div className="nord-art-line"/><div className="nord-art-line"/><div className="nord-art-line"/><div className="nord-art-line"/></div></div>
+              : project.art === 'ai' ? <div className="nord-art-ai"><small>LANGUAGE MODEL WORKSPACE</small><strong>Ask. Explore. Create.</strong><i/><i/><i className="nord-art-prompt">Type a question</i></div>
+              : project.art === 'robotics' ? <div className="nord-art-robotics"><div><small>STEM / LEARNING</small><strong>Ideas you can build.</strong><span>Explore educational kits</span></div><svg viewBox="0 0 140 140" fill="none" stroke="currentColor" strokeWidth="4"><path d="M28 105 75 97l38 12-46 10-39-14Z"/><path d="M65 95 60 58l17-7 7 46M59 57l-25-25 12-13L78 49M34 31 19 19l7-10 20 10"/><circle cx="69" cy="57" r="11"/><circle cx="40" cy="25" r="10"/></svg></div>
+              : <div className="nord-art-media"><div className="nord-art-disc"><span/></div><div><small>MELODIFY / PLAYER</small><strong>Listen differently.</strong><div className="nord-art-line"/><div className="nord-art-line"/><span className="nord-art-controls">◀ &nbsp; ▶ &nbsp; ▷</span></div></div>}
             </div>
-          ))}
+          </div>
+        )}
+      <div className="nord-project-scrim" />
+      <span className="nord-art-caption">{project.imageCaption || 'Illustrative concept artwork'}</span>
+    </div>
+  )
+}
+
+function ProjectCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
+  const root = useRef<HTMLElement>(null)
+  const prefersReduced = useReducedMotion()
+  const { scrollYProgress } = useScroll({ target: root, offset: ['start end', 'end start'] })
+  const revealY = useSpring(useTransform(scrollYProgress, [0, .3, .8, 1], [24, 0, 0, -10]), { stiffness: 140, damping: 30 })
+  const rx = useSpring(useMotionValue(0), { stiffness: 170, damping: 24 })
+  const ry = useSpring(useMotionValue(0), { stiffness: 170, damping: 24 })
+  function trackPointer(event: PointerEvent<HTMLButtonElement>) {
+    if (prefersReduced || event.pointerType !== 'mouse') return
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect()
+    rx.set((.5 - (event.clientY - top) / height) * 7)
+    ry.set(((event.clientX - left) / width - .5) * 7)
+  }
+
+  return (
+    <motion.article ref={root} className="nord-project-card" style={{ '--project-accent': project.accent, y: prefersReduced ? 0 : revealY } as CSSProperties}
+      initial={prefersReduced ? false : { opacity: 0, y: 24 }} whileInView={{ opacity: 1 }} viewport={{ once: true, amount: .15 }} transition={{ duration: .5 }}>
+      <motion.button className="nord-project-button" type="button" aria-label={`View ${project.name} case study`} onClick={onOpen} onPointerMove={trackPointer} onPointerLeave={() => { rx.set(0); ry.set(0) }}
+        style={{ rotateX: prefersReduced ? 0 : rx, rotateY: prefersReduced ? 0 : ry }}>
+        <div className="nord-project-shell">
+          <div className="nord-project-frame"><ProjectArtwork project={project} /></div>
+          <div className="nord-project-info">
+            <div className="nord-project-meta"><span>{String(index + 1).padStart(2, '0')} / 07</span><span>{project.category}</span></div>
+            <h3>{project.name}</h3>
+            <p>{project.description}</p>
+            <div className="nord-project-bottom"><span>{project.stack.slice(0, 2).join(' · ')}</span><span className="nord-card-arrow" aria-hidden="true">↗</span></div>
+          </div>
         </div>
+      </motion.button>
+    </motion.article>
+  )
+}
+
+export default function PeachwebCaseStudies({ onGetStarted, onNavigateToShowroom }: PeachwebCaseStudiesProps) {
+  const [selected, setSelected] = useState<Project | null>(null)
+  const [demoLinks,setDemoLinks]=useState<Record<string,string>>({})
+  useEffect(()=>{
+    const abort=new AbortController()
+    fetch('/demos/manifest.json',{signal:abort.signal}).then(r=>r.ok?r.json():{}).then((manifest:Record<string,unknown>)=>{
+      const links:Record<string,string>={}
+      for(const [id,path] of Object.entries(manifest)) if(CASES.some(p=>p.id===id) && typeof path==='string' && /^\/demos\/[a-z0-9-]+\/$/.test(path)) links[id]=path
+      setDemoLinks(links)
+    }).catch(()=>{})
+    return()=>abort.abort()
+  },[])
+  const dialog = useRef<HTMLDialogElement>(null)
+  useEffect(() => {
+    if (selected && dialog.current && !dialog.current.open) dialog.current.showModal()
+  }, [selected])
+
+  return (
+    <section id="work" className="nord-case-studies">
+      <div className="nord-case-inner">
+        <header className="nord-work-heading">
+          <div>
+            <span className="nord-work-kicker"><span/> THE COLLECTION / 01 — 07</span>
+            <h2>Selected work.<br/><em>Built to be explored.</em></h2>
+            <p>From immersive 3D storefronts to useful business applications. Seven projects, each with a distinct purpose and visual identity.</p>
+          </div>
+          <button type="button" className="nord-work-cta" onClick={onGetStarted}>Discuss your project <span aria-hidden="true">↗</span></button>
+        </header>
+        <div className="nord-project-grid">
+          {CASES.map((project, index) => <ProjectCard key={project.id} project={project} index={index} onOpen={() => setSelected(project)} />)}
+        </div>
+        <div className="nord-work-end"><span>07 / SELECTED PROJECTS</span><span>DESIGN · INTERACTION · ENGINEERING</span></div>
       </div>
+      <dialog ref={dialog} className="nord-case-dialog" aria-labelledby="nord-case-title" onClose={() => setSelected(null)} onClick={(e) => { if (e.target === e.currentTarget) dialog.current?.close() }}>
+        {selected && <div className="nord-case-content" style={{ '--project-accent': selected.accent } as CSSProperties}>
+          <div className="nord-case-dialog-top"><span>{selected.category}</span><button type="button" aria-label="Close case study" onClick={() => dialog.current?.close()}>×</button></div>
+          <ProjectArtwork project={selected}/>
+          <div className="nord-case-detail"><h2 id="nord-case-title">{selected.name}</h2><p>{selected.detail}</p>
+            <h3>Experience highlights</h3><ul>{selected.highlights.map(feature => <li key={feature}>{feature}</li>)}</ul>
+            <div className="nord-case-tags">{selected.stack.map(tech => <span key={tech}>{tech}</span>)}</div>
+            <div className="nord-case-actions">
+              {selected.demo === 'showroom' && onNavigateToShowroom
+                ? <button type="button" className="nord-work-cta" onClick={() => { dialog.current?.close(); onNavigateToShowroom() }}>Explore 3D Lab ↗</button>
+                : demoLinks[selected.id] ? <a className="nord-work-cta" href={demoLinks[selected.id]} target="_blank" rel="noopener noreferrer">Open live demo ↗</a> : <span className="nord-preview-status">Full web demo in preparation</span>}
+              <button type="button" className="nord-work-cta nord-work-cta-secondary" onClick={() => { dialog.current?.close(); onGetStarted() }}>Start a similar project ↗</button>
+            </div>
+          </div>
+        </div>}
+      </dialog>
     </section>
   )
 }

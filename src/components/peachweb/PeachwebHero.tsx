@@ -24,14 +24,14 @@ export default function PeachwebHero({ onGetStarted, onLearnMore }: PeachwebHero
         style={{
           position: 'relative',
           zIndex: 1,
-          maxWidth: 820,
+          maxWidth: 680,
           pointerEvents: 'auto',
         }}
       >
         <h1
           style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: 'clamp(2.6rem, 5.6vw, 5.2rem)',
+            fontSize: 'clamp(2.6rem, 5.1vw, 4.75rem)',
             fontWeight: 700,
             lineHeight: 1.06,
             letterSpacing: '-0.035em',
@@ -40,7 +40,7 @@ export default function PeachwebHero({ onGetStarted, onLearnMore }: PeachwebHero
             marginBottom: 'clamp(24px, 4vh, 36px)',
           }}
         >
-          Nord Studios: 3D Web &amp; Local Business Solutions.
+          Distinctive websites.<br />Built with character.
         </h1>
 
         {/* Buttons */}
@@ -165,11 +165,11 @@ export default function PeachwebHero({ onGetStarted, onLearnMore }: PeachwebHero
             fontSize: '0.975rem',
             lineHeight: 1.5,
             color: 'rgba(255, 255, 255, 0.7)',
-            textAlign: 'right',
+            textAlign: 'left',
           }}
           className="text-left md:text-right"
         >
-          Crafting immersive 3D websites and building robust online presences for local businesses.
+          Independent web design studio in India. Interactive 3D, scroll-driven storytelling and considered websites for ambitious brands and local businesses.
         </div>
       </div>
     </section>
