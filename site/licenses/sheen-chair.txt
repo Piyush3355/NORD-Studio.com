@@ -1,0 +1,5 @@
+Sheen Chair — Eric Chadwick for Wayfair, LLC, 2020.
+Model and textures: Creative Commons Zero v1.0 Universal.
+https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/SheenChair
+https://creativecommons.org/publicdomain/zero/1.0/
+The Nord Studio homepage uses turntable renders of the Mango Velvet material variant, lit and rendered in Blender. This is a material study.
