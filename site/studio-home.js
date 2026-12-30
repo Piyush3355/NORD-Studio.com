@@ -10,25 +10,12 @@ const observer = new IntersectionObserver(entries => {
 }, { rootMargin: '-40% 0px -40% 0px' });
 chapters.forEach(chapter => observer.observe(chapter));
 
-const dialog = document.querySelector('dialog');
-document.querySelectorAll('[data-demo]').forEach(link => {
-  link.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const title = link.querySelector('h3')?.textContent || link.textContent;
-    document.querySelector('#demo-title').textContent = title.replace('↗', '').trim();
-    const frame = document.createElement('iframe');
-    frame.title = document.querySelector('#demo-title').textContent;
-    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-    frame.src = link.href;
-    frame.addEventListener('load', () => {
-      frame.contentDocument?.addEventListener('keydown', key => {
-        if (key.key === 'Escape' && !key.defaultPrevented) dialog.close();
-      });
-    });
-    dialog.append(frame);
-    dialog.showModal();
-  });
+// Reuse the original catalog's embedded viewer and scroll-lock behavior.
+const roboticsLink = document.querySelector('.chapters [data-demo]');
+roboticsLink.addEventListener('click', event => {
+  const card = document.getElementById('catalog-card-04');
+  if (!card || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  card.click();
+  document.querySelector('.nord-viewer')?.addEventListener('close', () => roboticsLink.focus({preventScroll:true}), {once:true});
 });
-dialog.querySelector('button').addEventListener('click', () => dialog.close());
-dialog.addEventListener('close', () => dialog.querySelector('iframe')?.remove());
