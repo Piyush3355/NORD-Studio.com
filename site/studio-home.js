@@ -1,14 +1,54 @@
 const chapters = [...document.querySelectorAll('.chapters article')];
 const images = [...document.querySelectorAll('.story-visual img')];
-const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-    if (entry.isIntersecting) {
-      const active = chapters.indexOf(entry.target);
-      images.forEach((image, index) => { image.hidden = index !== active; });
-    }
+const pin = document.querySelector('#act-1-pin');
+const story = document.querySelector('.story');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+let pending = false;
+
+function paintSlides() {
+  pending = false;
+  const height = window.innerHeight;
+  const bounds = chapters.map(chapter => chapter.getBoundingClientRect());
+  const pinBounds = pin.parentElement.getBoundingClientRect();
+  const range = pinBounds.height - pin.offsetHeight;
+  // The opening completes at .205 of the original .46-long timeline.
+  const progress = range > 0 ? -pinBounds.top / range : 0;
+  const depth = reducedMotion.matches ? 0 : clamp((progress - .46) / .54, 0, 1);
+  if (depth > 0) pin.style.setProperty('--showroom-depth', depth.toFixed(4));
+  else pin.style.removeProperty('--showroom-depth');
+  if (bounds.at(-1).bottom < 0 || bounds[0].top > height) return;
+
+  const centers = bounds.map(rect => rect.top + rect.height / 2);
+  const focus = height / 2;
+  const next = centers.findIndex(center => center >= focus);
+  const left = next < 0 ? centers.length - 1 : Math.max(0, next - 1);
+  const blend = next > left ? clamp((focus - centers[left]) / (centers[next] - centers[left]), 0, 1) : 0;
+  const position = reducedMotion.matches ? Math.round(left + blend) : left + blend;
+  chapters.forEach((chapter, index) => {
+    const offset = clamp(index - position, -1, 1);
+    const image = images[index];
+    image.hidden = Math.abs(index - position) >= 1;
+    image.style.setProperty('--offset', offset.toFixed(4));
+    image.style.setProperty('--distance', Math.abs(offset).toFixed(4));
+    image.style.zIndex = String(index + 1);
+    image.style.opacity = index <= position ? '1' : String(1 - offset);
+    const passage = clamp((centers[index] - focus) / ((height + bounds[index].height) / 2), -1, 1);
+    chapter.style.setProperty('--passage', reducedMotion.matches ? 0 : passage.toFixed(4));
+  });
+}
+function scheduleSlides() {
+  if (!pending) {
+    pending = true;
+    requestAnimationFrame(paintSlides);
   }
-}, { rootMargin: '-40% 0px -40% 0px' });
-chapters.forEach(chapter => observer.observe(chapter));
+}
+addEventListener('scroll', scheduleSlides, {passive:true});
+addEventListener('resize', scheduleSlides);
+addEventListener('load', scheduleSlides);
+reducedMotion.addEventListener('change', scheduleSlides);
+new ResizeObserver(scheduleSlides).observe(story);
+scheduleSlides();
 
 // Reuse the original catalog's embedded viewer and scroll-lock behavior.
 const roboticsLink = document.querySelector('.chapters [data-demo]');

@@ -24,3 +24,21 @@
   .nord-viewer strong{min-width:0;overflow-wrap:anywhere}.nord-viewer iframe{min-height:0;min-width:0}
   .nord-viewer{padding-bottom:env(safe-area-inset-bottom);box-sizing:border-box}
 }
+
+/* Perspective starts after the logo has opened. The original canvas owns its entry animation. */
+@media (prefers-reduced-motion:no-preference) {
+  #act-1-pin[style*="--showroom-depth"] #hero-spark-canvas {
+    transform:perspective(1300px) translateZ(calc(-64px * var(--showroom-depth))) rotateY(calc(-4deg * var(--showroom-depth))) rotateX(calc(2deg * var(--showroom-depth)));
+    transform-origin:48% 52%;
+  }
+  .story-visual{perspective:1200px;overflow:clip;background:#20392f}
+  .story-visual img{position:absolute;inset:0;backface-visibility:hidden;transform-origin:50% 70%;
+    transform:translate3d(calc(var(--offset,0) * 7%),calc(var(--offset,0) * 3%),calc(var(--distance,0) * -125px)) rotateY(calc(var(--offset,0) * -14deg)) rotateX(calc(var(--offset,0) * 4deg))}
+  .chapters article{perspective:950px}
+  .chapters h2{transform:translate3d(0,calc(var(--passage,0) * 10px),0)}
+  @media(max-width:760px){
+    .chapters figure{transform-origin:center;backface-visibility:hidden;
+      transform:translate3d(0,calc(var(--passage,0) * 12px),-12px) rotateX(calc(var(--passage,0) * -10deg)) rotateY(calc(var(--passage,0) * 3deg))}
+    .chapters figure img{transform:translateY(calc(var(--passage,0) * -2%)) scale(1.045)}
+  }
+}
