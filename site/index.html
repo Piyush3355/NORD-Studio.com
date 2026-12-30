@@ -30,19 +30,9 @@
       crossorigin
     />
     <link rel="preload" href="/frames/00_a.jpg" as="image" crossorigin="anonymous" />
-    <script type="module" crossorigin src="/assets/index-D34iGJQW.js"></script>
+    <script type="module" crossorigin src="/assets/index-D34iGJQW.js?opening=studio-work"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CBPd2HiR.css">
-  <style>
-.mobile-studio-panel {display:none}
-@media(max-width:850px),(orientation:portrait) {
-.mobile-studio-panel {display:flex;position:absolute;inset:0;z-index:15;flex-direction:column;justify-content:center;padding:clamp(16px,6vw,48px);padding-block:70px;box-sizing:border-box;background:#090a0d;color:#f5f5f2;pointer-events:none;opacity:0}
-.mobile-studio-panel h2 {font:500 clamp(24px,min(9vw,8svh),56px)/1.08 var(--font-sans,sans-serif);letter-spacing:-.045em;margin:0 0 .65em;max-width:15ch}
-.mobile-studio-panel ul {list-style:none;padding:0;margin:0;display:grid}
-.mobile-studio-panel li {padding:.65em 0;border-top:1px solid #ffffff38;font-size:clamp(16px,min(5vw,4svh),25px);line-height:1.25}
-.mobile-studio-panel p {color:#9eb9ee;font-size:14px;margin:0 0 1.5em}
-#act-1-pin.show-company #hero-piece-bar {visibility:hidden}
-}
-</style>
+
 <link rel="stylesheet" href="/studio-home.css">
 <script type="module" src="/studio-home.js"></script></head>
   <body>
@@ -89,9 +79,6 @@
             <p>Nord Studio</p>
             <h2>Custom web design, <br>interactive 3D and <br>scroll experiences.</h2>
           </div>
-          <section class="mobile-studio-panel" aria-hidden="true"><p>Nord Studio</p><h2>What we do</h2><ul><li>Custom web design</li><li>Interactive 3D</li><li>Scroll experiences</li></ul></section>
-<section class="mobile-studio-panel" aria-hidden="true"><p>Nord Studio</p><h2>How we work</h2><ul><li>Understand your audience and goals</li><li>Design the story and interactions</li><li>Build for phones and desktops</li></ul></section>
-<div class="act-hero__bar is-hidden-at-rest" id="hero-piece-bar"></div>
         </div>
       </section>
 
@@ -106,8 +93,7 @@
 <article><p class="eyebrow">02 / Motion &amp; interaction</p><h2>Show how it works.</h2><p>Scroll can reveal a detail in stages. A 3D view can make a product easier to understand. Explore our robotics example to see how a technical subject becomes tangible.</p><a data-demo href="/demos/idostem-robotics/">Explore IDOSTEM Robotics ↗</a><figure><img loading="lazy" src="/demos/idostem-robotics/assets/images/prod_arm_4dof.png" alt="IDOSTEM robotic arm"></figure></article>
 <article><p class="eyebrow">03 / Responsive design</p><h2>Designed for the hand.</h2><p>On a phone, a headline needs room to wrap and a button needs room to tap. We plan those small-screen decisions from the first layout.</p><figure><img loading="lazy" src="/projects/previews/local-bazar.webp" alt="Local Bazar project interface"></figure></article>
 </div></section>
-<section id="process" class="process"><div><p class="eyebrow">Working together</p><h2>A clear plan.<br>A considered <em>build.</em></h2></div>
-<ol><li><h3>Define the essentials</h3><p>Tell us who the site is for, what it needs to do and what you can spend. A focused first release keeps the scope within reach.</p></li><li><h3>Design the experience</h3><p>Map the journey, explore the visual direction and choose where interaction earns its place.</p></li><li><h3>Build and refine</h3><p>Bring the design into the browser and review the details across screen sizes before launch.</p></li></ol></section>
+
 </div>
       <!-- COMPLETE SET: #131418 Slate (a) (b) (c) (d) Asymmetric Editorial Spread -->
       <section class="act-spread" id="act-4" aria-label="In focus">
@@ -185,34 +171,5 @@
     <!-- Fixed Pointer-Events-None Subtle Film-Grain Overlay (z-index: 60) -->
     <div class="gs-film-grain" id="gs-film-grain" aria-hidden="true"></div>
 
-  <script>
-(() => {
- const pin = document.querySelector('#act-1-pin');
- const section = document.querySelector('#act-1');
- const panels = [...pin.querySelectorAll('.mobile-studio-panel')];
- function refresh() {
-   const spacer = pin.parentElement;
-   const travel = spacer.offsetHeight - pin.offsetHeight;
-   const progress = travel > 0 ? -spacer.getBoundingClientRect().top / travel : 0;
-   const active = section.getBoundingClientRect().bottom > 0 && progress >= .46;
-   pin.classList.toggle('show-company',active);
-   panels.forEach((panel,i) => {
-      const visible = active && i === Number(progress >= .82);
-      panel.style.opacity = visible ? '1' : '0';
-      panel.setAttribute('aria-hidden', String(!visible));
-   });
- }
- let pending = false;
- function schedule() {
-   if (pending) return;
-   pending = true;
-   requestAnimationFrame(() => {pending = false; refresh();});
- }
- addEventListener('scroll',schedule,{passive:true});
- addEventListener('resize',schedule);
- addEventListener('load',schedule);
- new ResizeObserver(schedule).observe(section);
- schedule();
-})();
-</script></body>
+</body>
 </html>
