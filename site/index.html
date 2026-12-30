@@ -30,11 +30,11 @@
       crossorigin
     />
     <link rel="preload" href="/frames/00_a.jpg" as="image" crossorigin="anonymous" />
-    <script type="module" crossorigin src="/assets/index-D34iGJQW.js?opening=studio-work"></script>
+    <script type="module" crossorigin src="/assets/index-D34iGJQW.js?opening=chair-study"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-CBPd2HiR.css">
 
-<link rel="stylesheet" href="/studio-home.css">
-<script type="module" src="/studio-home.js"></script></head>
+<link rel="stylesheet" href="/studio-home.css?scene=chair">
+<script type="module" src="/studio-home.js?scene=chair"></script></head>
   <body>
     <!-- Minimalist Top Navigation: Zero chips on Home, bare Spark return-to-top once scrolled + Work [ 00 ] -->
     <header class="gs-hud" id="gs-hud" aria-label="Portfolio navigation">
@@ -75,6 +75,10 @@
           </h1>
 
           <!-- Hidden at scroll = 0; reveals only once the Spark aperture opens onto Nord Studio -->
+          <section id="chair-study" aria-label="Nord Studio interactive product study" aria-hidden="true">
+            <div class="study-copy"><p>Nord Studio / 3D design</p><h2>Form in motion.</h2><span>Oak lounge chair · Material study</span></div>
+            <canvas aria-label="Oak chair rotating to reveal its frame and upholstery" role="img"></canvas>
+          </section>
           <div class="studio-intro" id="studio-intro">
             <p>Nord Studio</p>
             <h2>Custom web design, <br>interactive 3D and <br>scroll experiences.</h2>

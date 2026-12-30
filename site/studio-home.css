@@ -42,3 +42,11 @@
     .chapters figure img{transform:translateY(calc(var(--passage,0) * -2%)) scale(1.045)}
   }
 }
+#chair-study{position:absolute;inset:0;z-index:35;pointer-events:none;opacity:0;display:grid;grid-template-columns:.8fr 1.2fr;align-items:center;background:radial-gradient(ellipse at 68% 45%,#f3f1df,#d1d7be 63%,#afb99e);color:#203628;overflow:hidden}
+.study-copy{padding-left:8vw;position:relative;z-index:1}.study-copy p,.study-copy span{font:500 clamp(.75rem,1.2vw,1rem)/1.5 var(--font-mono,monospace)}.study-copy h2{font:normal clamp(3.4rem,7.5vw,8rem)/.94 Georgia,serif;letter-spacing:-.065em;margin:.18em 0 .32em}
+#chair-study canvas{position:static;width:100%;height:84%;opacity:1}
+@media(max-width:760px){#chair-study{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:center;padding:calc(12svh + env(safe-area-inset-top)) 0 max(4svh,env(safe-area-inset-bottom))}.study-copy{padding:0 7vw}.study-copy h2{font-size:clamp(2.6rem,12vw,4.9rem)}#chair-study canvas{height:100%}}
+@media(prefers-reduced-motion:no-preference){
+.story-visual img{transform:translate3d(calc(var(--offset,0)*22%),calc(var(--offset,0)*7%),calc(var(--distance,0)*-265px)) rotateY(calc(var(--offset,0)*-32deg)) rotateX(calc(var(--offset,0)*8deg))}
+@media(max-width:760px){.chapters figure{transform:perspective(760px) translate3d(0,calc(var(--passage,0)*24px),-18px) rotateX(calc(var(--passage,0)*-23deg)) rotateY(calc(var(--passage,0)*8deg));clip-path:inset(calc(max(0,var(--passage,0))*14%) 0 0)}.chapters figure img{transform:translateY(calc(var(--passage,0)*-4%)) scale(1.09)}}
+}

@@ -1,9 +1,13 @@
+import {drawChair} from './chair-study.js';
 const chapters = [...document.querySelectorAll('.chapters article')];
 const images = [...document.querySelectorAll('.story-visual img')];
 const pin = document.querySelector('#act-1-pin');
 const story = document.querySelector('.story');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+const study = document.querySelector('#chair-study');
+const chairCanvas = study.querySelector('canvas');
+let previousPose = '';
 let pending = false;
 
 function paintSlides() {
@@ -12,11 +16,16 @@ function paintSlides() {
   const bounds = chapters.map(chapter => chapter.getBoundingClientRect());
   const pinBounds = pin.parentElement.getBoundingClientRect();
   const range = pinBounds.height - pin.offsetHeight;
-  // The opening completes at .205 of the original .46-long timeline.
+  // Let the original logo and intro finish before revealing the chair.
   const progress = range > 0 ? -pinBounds.top / range : 0;
-  const depth = reducedMotion.matches ? 0 : clamp((progress - .46) / .54, 0, 1);
-  if (depth > 0) pin.style.setProperty('--showroom-depth', depth.toFixed(4));
-  else pin.style.removeProperty('--showroom-depth');
+  const reveal = clamp((progress - .35) / .10, 0, 1);
+  const pose = reducedMotion.matches ? .12 : clamp((progress - .40) / .60, 0, 1);
+  study.style.opacity = reveal.toFixed(3);
+  study.setAttribute('aria-hidden', String(reveal < .5));
+  if (reveal && pinBounds.bottom > 0) {
+    const key = [pose.toFixed(3),chairCanvas.clientWidth,chairCanvas.clientHeight].join('/');
+    if (key !== previousPose) {drawChair(chairCanvas,pose);previousPose=key;}
+  }
   if (bounds.at(-1).bottom < 0 || bounds[0].top > height) return;
 
   const centers = bounds.map(rect => rect.top + rect.height / 2);
